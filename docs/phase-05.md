@@ -38,7 +38,9 @@ Three faults found at reconciliation were fixed: `X:` drive targeting (TS-031), 
 
 **10.4-win01-computer.png**: HQ-PC-WIN01: domain membership.
 
-![10.4-win01-computer.png](../screenshots/phase-10/10.4-win01-computer.png)
+![10.4-win01-computer-1.png](../screenshots/phase-10/10.4-win01-computer-1.png)
+
+![10.4-win01-computer-2.png](../screenshots/phase-10/10.4-win01-computer-2.png)
 
 **10.4-win01-u-hr.png**: HQ-PC-WIN01: drives and access as u.hr.
 

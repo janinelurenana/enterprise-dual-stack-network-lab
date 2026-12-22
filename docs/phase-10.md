@@ -24,6 +24,6 @@ Steps 10.1 to 10.6 reported passed. Step 10.7 closed without a capture.
 Faults found while testing: TS-025 and TS-026. Found by reconciliation: TS-027 to TS-033.
 
 ## Evidence
-**10.6-restore-check.png**: Final state after all failover tests.
+**10.6-restored.png**: Final state after all failover tests.
 
-![10.6-restore-check.png](../screenshots/phase-10/10.6-restore-check.png)
+![10.6-6-ha-restored.png](../screenshots/phase-10/10.6-6-ha-restored.png)
