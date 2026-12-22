@@ -66,7 +66,7 @@
 | `10.5-acc03-dai.png` | 7 | HQ-ACC-03: DAI with the static-host ARP ACL |
 | `10.5-core01-deny-log.png` | 7 | HQ-CORE-01: ACL deny log |
 | `10.5-core01-vlan80-acl.png` | 6 | HQ-CORE-01: SVI ACL stops DC01 SSH before the VTY ACL |
-| `10.5-core01-vty-permit.png` | 6 | HQ-CORE-01: VTY permit counter for the jump host |
+| `10.5-core01-vty-acl.png` | 6 | HQ-CORE-01: VTY permit counter for the jump host |
 | `10.5-fgt-trusthost-config.png` | 8 | FortiGate: admin trusted hosts |
 | `10.5-fgt-trusthost-denied.png` | 8 | FortiGate: login refused from a non-trusted host |
 | `10.5-jump-snmp.png` | 6 | HQ-PC-ADM: SNMPv3 poll (credentials cropped) |
