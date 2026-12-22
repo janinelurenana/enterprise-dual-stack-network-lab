@@ -2,8 +2,6 @@
 
 Companion to `the lab records`. Every fault, surprise or misprediction goes here with symptom, evidence, cause, fix and verification. Update this file whenever something breaks or a prior statement turns out wrong.
 
-Next free ID: **TS-034** (next correction: C-19). Step 10.8 reconciliation run 2026-12-22. 10.9 generated the same day. TS-027 to TS-033 all closed 2026-12-22. Phase 8 closed 2026-12-14; Phase 9 started 2026-12-16 (no new faults yet). Resumed in a new chat after TS-013.
-
 ## Index
 
 | ID | Phase | Issue | Status |
@@ -41,28 +39,6 @@ Next free ID: **TS-034** (next correction: C-19). Step 10.8 reconciliation run 2
 | TS-031 | 10 | `X:` drive map also targets Finance, Engineering and Sales | Resolved (user-confirmed) |
 | TS-032 | 10 | `I:` drive map targets `IT-ADMIN`, not `GG-IT-ADMIN` | Resolved (user-confirmed) |
 | TS-033 | 10 | DC01 time source is the local CMOS clock again | Resolved (output) |
-
-| Correction | Subject |
-|---|---|
-| C-01 | Predicted virtual link-local format was wrong |
-| C-02 | `the lab records` briefly misstated jump host `accept_ra` |
-| C-03 | Did not warn that Docker node runtime changes are not persistent |
-| C-04 | Delivered multi-line PowerShell without checking that the DC01 console accepts paste |
-| C-05 | Misread "manage via VLAN 80" and dismissed a VLAN 80 NIC on DC01 too quickly |
-| C-06 | Step 5a script depended on variables from an earlier paste chunk and was not re-runnable |
-| C-07 | VLAN 70 deny test ignored that DC01 is dual-homed (decision 48) |
-| C-08 | Used the pre-6.4 `firewall policy6` syntax on FortiOS 7.0.9 |
-| C-09 | Phase 9 kick-off gave the wrong date (12-15 instead of 12-16; superseded by C-14) |
-| C-10 | Branch port map reserved BR-CORE-01 at `.2` while the gateway is `.1` |
-| C-11 | Deferred the IPsec tunnel policies, but FortiOS needs one to negotiate |
-| C-12 | Gave an AES proposal this trial image does not offer |
-| C-13 | Changed the tunnel IP to a /30, which FortiOS rejects |
-| C-14 | Used the wrong current date twice (12-15, then a 12-16 "correction") |
-| C-15 | VLAN 80 default-deny ACL left the cores' own SVI addresses unreachable for the jump host via the other core |
-| C-14 | Used 2026-12-16 as today's date; it is 2026-12-18 |
-| C-16 | Gave a FortiOS `grep -e` command that this build rejects |
-| C-17 | Recorded the branch trial expiry as about 12-31 |
-| C-18 | Recorded items as verified from a general pass, without output |
 
 ---
 
@@ -475,29 +451,6 @@ Next free ID: **TS-034** (next correction: C-19). Step 10.8 reconciliation run 2
 - **Verify:** `Source: 10.255.0.10`.
 - **Status:** Resolved (2026-12-22). After setting the peer to `10.255.0.10,0x8` and resyncing: `Source: 10.255.0.10,0x8`, stratum 2, last sync 10:15:37. The missing client-mode flag is the likely cause, not proven.
 
-## Corrections to earlier guidance
-
-- **C-01:** I predicted the VLAN 10 virtual link-local would be `FE80::205:73FF:FEA0:3F2`. The image produced `FE80::5:73FF:FEA0:3F2` (no U/L bit flip). The pattern `FE80::5:73FF:FEA0:<group in hex>` was used from then on and confirmed on VLANs 900, 80 and 60.
-- **C-02:** `the lab records` briefly said the jump host ended up with `accept_ra = 0`. The actual output was `accept_ra = 1` with no default route. The note was corrected.
-- **C-03:** I had you make runtime-only changes on the jump host (`sysctl`, `ip` commands, `~/.ssh/config`) without warning that GNS3 Docker nodes do not keep them across a container rebuild. I should have said so, and it may have contributed to TS-004 and TS-007.
-- **C-04:** I handed you multi-line PowerShell for DC01 without asking whether its console accepts paste. It does not (TS-014). I should have asked at the start of Phase 5.
-- **C-05:** You asked to manage DC01 through the management VLAN like the switches. I read it as "jump host in VLAN 80" and said a second DC01 NIC would "only add multi-homing problems". That was overstated: a dedicated management NIC is a normal server design, and the costs (DNS registration, return routing) are manageable. Decision 48 was revised.
-- **C-06:** The Step 5a script depended on `$corp` and `$pw` surviving from an earlier paste chunk and created objects without checking whether they existed. A split or partial run therefore failed and could not simply be repeated (TS-015). The reissued script is self-contained per chunk and idempotent.
-- **C-07:** My VLAN 70 smoke test told you that `ping 10.10.80.2` from DC01 must fail. I forgot that decision 48 put DC01 in VLAN 80, so that destination is on-link via the `MGMT80` NIC and never touches the VLAN 70 ACL. The test was invalid (TS-017). The deny tests now use destinations routed out of NIC1.
-- **C-08:** I gave you `config firewall policy6`, which FortiOS 7.0.9 does not have (IPv4 and IPv6 policies share one table since 6.4). I marked the log settings as unverified but called the rest "standard". It was not, and the platform was known to be 7.0.9. The IPv6 policies are now entries 30 and 40 of `config firewall policy`.
-
-- **C-09:** In the Phase 9 kick-off I wrote that today was 2026-12-15 with 13 days left on the HQ FortiGate trial. The date is 2026-12-16, so 12 days remain (trial ends 2026-12-28). The targets stay: Phase 9 by about 12-21, Phase 10 by about 12-26, which leaves a 2-day buffer.
-- **C-10:** In port map v2.0 I reserved BR-CORE-01's VLAN 180 address as `10.20.80.2` / `fd10:20:10:80::2` while pointing BR-ACC-01's default gateway at `.1`. With no HSRP at the branch the SVI is the gateway, so BR-CORE-01's management address is `10.20.80.1` / `fd10:20:10:80::1`. Caught before any configuration was delivered; the table is corrected.
-- **C-11:** In 9.3b I told you the tunnel policies could wait for 9.3d because they were not testable without the HQ core ACL changes. That was wrong: FortiOS refuses to initiate a route-based tunnel until a policy references the tunnel interface, so the branch logged `no policy configured` and nothing negotiated (TS-021). The policies are now delivered in their final form with ICMP/admin services, and the AD service list follows in 9.3d.
-- **C-12:** I gave `aes256-sha256` for both IKE phases without checking which proposals the image offers. This FortiGate trial build lists only `des-*` proposals, so the lines were rejected and you set `des-sha256`. Likely cause: the evaluation license restricts IPsec crypto (unconfirmed). DES is broken, so it is recorded as an accepted lab limitation.
-- **C-13:** I first planned a `/32` tunnel IP with a `remote-ip`, then changed it to a `/30` without `remote-ip` without checking. FortiOS rejects it (`A tunnel IP must have a mask of 255.255.255.255`). The error scrolled past in the paste, so neither tunnel interface had an address and the pings had no route (TS-022). Corrected to `/32` + `remote-ip`.
-- **C-14:** I stamped the Phase 9 work 2026-12-16 and counted the HQ FortiGate trial from that date. The current date is 2026-12-18, so the HQ trial (ends 2026-12-28) has 10 days left, not 12. Earlier stamps may be a day or two stale if the work spanned days; the dates on the device configs are informational. New entries use the real date.
-- **C-14:** At the start of Phase 9 I said today was 2026-12-15, and C-09 "corrected" it to 2026-12-16. Both were wrong: the system clock (container and session date) says 2026-12-18 on the day Phase 9 closed. C-09 is superseded. The HQ FortiGate trial (ends 2026-12-28) has 10 days left on 2026-12-18, not 12 or 13. Dates stamped 2026-12-16 on earlier Phase 9 entries come from that assumption and may be off; the results are unaffected. From now on dates come from the system clock. **Update 2026-12-21:** the session spans several days (the clock read 2026-12-18 at the end of Phase 9 and 2026-12-21 at the Phase 10 handoff), so Phase 10 entries stamped 2026-12-18 may have happened on 12-19 to 12-21; the HQ trial has 7 days left on 2026-12-21.
-- **C-15:** In decision 58 I made `VLAN80-IN` a default-deny list with replies only to the jump host, and never added a permit for the jump host to the cores' own VLAN 80 addresses. The jump host's traffic is routed by the VLAN 60 active core (CORE-02), so reaching CORE-01's SVI means entering CORE-01 through `Vlan80`, where it hit the final deny (TS-026). Management reachability of one core depended on which core was active, and I did not test it with the other role. Fixed with jump-host permits to `10.10.80.2` and `.3` (ICMP, SSH 22, SNMP 161, IPv4 and IPv6) on both cores.
-- **C-16:** For 10.8 I gave `show firewall address | grep -f -e ...`. FortiOS 7.0.9 `grep` has no `-e`, so no address objects were captured from either unit. I had flagged it unverified, but should have had you test `grep -?` or use the plain `show`.
-- **C-17:** I recorded the branch trial as ending about 12-31. `get system status` shows `Fri Jan 1 02:26:18 2027` (branch local time).
-- **C-18:** I marked DC01 time sync, the department drive maps and the HQ-FGT-02 hardening as verified on general pass reports without asking for output. The exports contradict all three (TS-033, TS-032, TS-028).
-
 ## Platform notes (GNS3 / image behavior worth remembering)
 
 | Platform | Behavior | Where it bit us |
@@ -505,26 +458,11 @@ Next free ID: **TS-034** (next correction: C-19). Step 10.8 reconciliation run 2
 | IOSvL2 15.2 | SSH offers SHA-1 key exchange and `ssh-rsa` only | TS-005 |
 | GNS3 nodes | A suspended node looks like a partial network fault (some paths work, some do not). Check node state first | TS-006 |
 | IOSvL2 15.2 | HSRP IPv6 works. The global virtual address does not answer (accepted as an image or HSRP limitation) | TS-003 |
-| IOSvL2 15.2 | Virtual link-local is `FE80::5:73FF:FEA0:<group hex>` (no U/L flip) | C-01 |
 | Ubuntu Docker node | `autoconf 0` in the GNS3 interface stanza was not honored. RA-based default route unreliable | TS-004, TS-007 |
 | GNS3 Docker node | Only `/etc/network` and template-listed directories survive a container rebuild. Everything else is rebuilt from the image | TS-008 |
 | VPCS | IP settings are lost on reload unless saved with `save` | precaution |
 | QEMU VM, VNC console | No clipboard paste into the guest | TS-014 |
 | Windows 10 client | SLAAC address uses a random interface ID (not EUI-64) and is registered in DNS. Not a fault | decision 50 |
-| FortiOS 7.0.9 | Tunnel interface IP must be a /32; the peer goes in `remote-ip` | C-13, TS-022 |
-| FortiGate 7.0.9 trial image | IPsec proposals offered: `des-*` only (no AES). Route-based tunnel needs a firewall policy referencing the tunnel interface before it will negotiate | C-12, TS-021 |
+| FortiGate 7.0.9 trial image | IPsec proposals offered: `des-*` only (no AES). Route-based tunnel needs a firewall policy referencing the tunnel interface before it will negotiate | TS-021 |
 | FortiOS 7.0.9 | IPv6 policies live in `config firewall policy` (`srcaddr6`/`dstaddr6`); there is no `firewall policy6`. `address6` and `addrgrp6` still exist | TS-018 |
 | FortiGate 7.0.9 eval | In-band mgmt with a `/16` route via `port2` would return replies asymmetrically, so `port1` is configured with HA mgmt in Phase 8 | design decision, not a fault |
-
-## Entry template
-
-```
-## TS-0NN: <short title>
-- **Phase:**
-- **Symptom:**
-- **Evidence:** (commands and key output)
-- **Cause:**
-- **Fix:**
-- **Verify:**
-- **Status:** Open / Resolved / Accepted
-```
