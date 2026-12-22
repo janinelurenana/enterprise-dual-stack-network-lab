@@ -29,7 +29,7 @@ Internet (NAT) -- ISP-SW --+-- HQ FortiGate pair (A-P) -- HQ-CORE-01 == HQ-CORE-
 - [Phase 8: FortiGate HA and perimeter](docs/phase-08.md)
 - [Phase 9: Branch and IPsec VPN](docs/phase-09.md)
 - [Phase 10: Testing and documentation](docs/phase-10.md)
-- [Lessons learned](docs/lessons-learned.md), [design decisions](docs/design-decisions.md), [reconciliation](docs/reconciliation.md)
+- [Lessons learned](docs/lessons-learned.md), [design decisions](docs/design-decisions.md)
 - [Screenshot index](screenshots/README.md). `configs/` holds sanitized device exports.
 
 ## Lab limits
