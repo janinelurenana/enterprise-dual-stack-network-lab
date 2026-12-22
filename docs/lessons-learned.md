@@ -14,9 +14,6 @@ Every entry of the [troubleshooting log](troubleshooting-log.md), grouped by the
 | TS-010 | Windows license state `Notification`, unverified | State it honestly; never work around activation |
 | TS-025 | Event-log noise in `dcdiag` after hard stops | Shut down guests cleanly; say what was skipped |
 | TS-030 | `iburst` absent from core NTP lines | Compare exports, not intentions |
-| C-01 | Predicted the wrong virtual link-local | Read it from the device |
-| C-03 | Did not warn that container changes are not persistent | Know what survives a rebuild |
-| C-04 | Sent pasted scripts to a console that cannot paste | Ask about the console first |
 
 ## ACL, HSRP and test design
 
@@ -26,9 +23,6 @@ Every entry of the [troubleshooting log](troubleshooting-log.md), grouped by the
 | TS-020 | Console flood from denied root-hint queries | A deny log often shows missing service config |
 | TS-023 | IPv6 ACL incomplete on one core only | Check parity on both cores after each edit |
 | TS-026 | Jump host could not reach one core SVI | Test management with each core active |
-| C-07 | Deny test ignored the dual-homed DC | Trace the actual path before predicting |
-| C-10 | Management address did not match the gateway | Without HSRP the SVI is the gateway |
-| C-15 | Default-deny ACL omitted routed access to the peer core | Enumerate every path into an SVI |
 
 ## FortiOS behaviour
 
@@ -39,11 +33,6 @@ Every entry of the [troubleshooting log](troubleshooting-log.md), grouped by the
 | TS-022 | Tunnel IP rejected, pings had no route | Use /32 plus `remote-ip`; read paste errors |
 | TS-027 | `peertype one` rejected on the branch | Record every fallback you apply |
 | TS-028 | HTTPS left on the standby unit | Unsynced settings are checked per member |
-| C-08 | Used pre-6.4 IPv6 policy syntax | Check syntax against the running version |
-| C-11 | Deferred the tunnel policies | Policy is a negotiation prerequisite |
-| C-12 | Proposed AES on a DES-only image | List options with `?` first |
-| C-13 | Changed the tunnel mask without checking | Verify the interface took the address |
-| C-16 | Gave a `grep` option FortiOS lacks | Test unverified syntax first |
 
 ## Windows, AD and endpoints
 
@@ -58,13 +47,10 @@ Every entry of the [troubleshooting log](troubleshooting-log.md), grouped by the
 | TS-015 | Script depended on lost variables | Self-contained, re-runnable blocks |
 | TS-016 | Test users created disabled | Check the password policy |
 | TS-024 | Drive-map typo and AND instead of OR | Test each role with a real sign-in |
-| C-05 | Dismissed a management NIC too quickly | Weigh the cost, then answer the request |
-| C-06 | Script not idempotent | Check before creating |
 | TS-029 | Domain policy changed with no record | Log every GPO change |
 | TS-031 | `X:` drive offered to extra departments | Test what a user must not get |
 | TS-032 | `I:` targeted a non-matching group name | Browse for groups; test every role |
 | TS-033 | Time configured but not synchronised | Check status, not only configuration |
-| C-18 | Marked items verified without output | A pass needs evidence |
 
 ## Process and records
 
@@ -73,7 +59,3 @@ Every entry of the [troubleshooting log](troubleshooting-log.md), grouped by the
 | TS-001 | Judged STP from a pre-convergence capture | Recapture after convergence |
 | TS-002 | Both cores root for VLAN 1 | Explain expected oddities |
 | TS-019 | NTP looked broken during the step-out wait | Know the protocol timers |
-| C-02 | State file misreported an output | Copy from evidence |
-| C-09 | Wrong date in the Phase 9 kick-off | Use the system clock |
-| C-14 | Wrong current date used twice | Use the system clock |
-| C-17 | Wrong branch trial expiry | Read it from `get system status` |
