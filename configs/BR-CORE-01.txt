@@ -1,0 +1,353 @@
+! BR-CORE-01: sanitized from the device export (December 2026). Secrets replaced by <PLACEHOLDERS>.
+! Cisco's default IOSv 'exec'/'incoming' banners removed. SNMPv3 users are not shown by running-config.
+!
+Current configuration : 10281 bytes
+!
+! Last configuration change at 11:42:03 UTC Mon Dec 21 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+service compress-config
+!
+hostname BR-CORE-01
+!
+boot-start-marker
+boot-end-marker
+!
+!
+logging buffered 32768 informational
+enable secret <ENABLE-SECRET>
+!
+username netadmin privilege 15 secret <NETADMIN-PASSWORD>
+no aaa new-model
+!
+!
+!
+!
+!
+vtp mode transparent
+!
+ip dhcp excluded-address 10.20.10.1 10.20.10.99
+ip dhcp excluded-address 10.20.10.201 10.20.10.254
+!
+ip dhcp pool BR-USERS
+ network 10.20.10.0 255.255.255.0
+ default-router 10.20.10.1
+ dns-server 10.10.70.10
+ domain-name corp.example.test
+!
+!
+no ip domain-lookup
+ip domain-name corp.example.test
+ip cef
+ipv6 unicast-routing
+ipv6 cef
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree portfast edge bpduguard default
+spanning-tree extend system-id
+spanning-tree vlan 110,180,910 priority 4096
+!
+!
+vlan 110
+ name BR-USERS
+!
+vlan 180
+ name BR-MGMT
+!
+vlan 910
+ name BR-TRANSIT
+!
+vlan 999
+ name BLACKHOLE
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ description To BR-ACC-01 Gi0/0
+ switchport trunk allowed vlan 110,180
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+ spanning-tree guard root
+!
+interface GigabitEthernet0/1
+ description To BR-FGT-01 port2 (transit VLAN 910)
+ switchport access vlan 910
+ switchport mode access
+ switchport nonegotiate
+ negotiation auto
+ no cdp enable
+ spanning-tree portfast edge
+!
+interface GigabitEthernet0/2
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet0/3
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet1/0
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet1/1
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet1/2
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet1/3
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet2/0
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet2/1
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet2/2
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet2/3
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet3/0
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet3/1
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet3/2
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet3/3
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface Vlan110
+ description BR-USERS gateway
+ ip address 10.20.10.1 255.255.255.0
+ ip access-group VLAN110-IN in
+ ipv6 address FD10:20:10:10::1/64
+ ipv6 traffic-filter VLAN110-IN6 in
+!
+interface Vlan180
+ description BR-MGMT gateway
+ ip address 10.20.80.1 255.255.255.0
+ ip access-group VLAN180-IN in
+ ipv6 address FD10:20:10:80::1/64
+ ipv6 traffic-filter VLAN180-IN6 in
+!
+interface Vlan910
+ description TRANSIT to BR-FGT-01
+ ip address 10.20.255.1 255.255.255.252
+ ipv6 address FD10:20:10:FF::1/64
+ ipv6 nd ra suppress
+!
+ip forward-protocol nd
+!
+no ip http server
+no ip http secure-server
+!
+ip route 0.0.0.0 0.0.0.0 10.20.255.2
+ip ssh time-out 60
+ip ssh version 2
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+!
+ip access-list standard MGMT-VTY-IN
+ permit 10.10.60.10
+ permit 10.20.80.1
+ deny   any log
+ip access-list standard SNMP-MGR
+ permit 10.10.60.10
+!
+ip access-list extended VLAN110-IN
+ permit udp any eq bootpc any eq bootps
+ permit icmp 10.20.10.0 0.0.0.255 10.20.10.0 0.0.0.255
+ permit udp 10.20.10.0 0.0.0.255 host 10.10.70.10 eq domain
+ permit tcp 10.20.10.0 0.0.0.255 host 10.10.70.10 eq domain
+ permit udp 10.20.10.0 0.0.0.255 host 10.10.70.10 eq 88
+ permit tcp 10.20.10.0 0.0.0.255 host 10.10.70.10 eq 88
+ permit udp 10.20.10.0 0.0.0.255 host 10.10.70.10 eq 464
+ permit tcp 10.20.10.0 0.0.0.255 host 10.10.70.10 eq 464
+ permit udp 10.20.10.0 0.0.0.255 host 10.10.70.10 eq 389
+ permit tcp 10.20.10.0 0.0.0.255 host 10.10.70.10 eq 389
+ permit tcp 10.20.10.0 0.0.0.255 host 10.10.70.10 eq 636
+ permit tcp 10.20.10.0 0.0.0.255 host 10.10.70.10 eq 3268
+ permit tcp 10.20.10.0 0.0.0.255 host 10.10.70.10 eq 3269
+ permit tcp 10.20.10.0 0.0.0.255 host 10.10.70.10 eq 445
+ permit tcp 10.20.10.0 0.0.0.255 host 10.10.70.10 eq 135
+ permit tcp 10.20.10.0 0.0.0.255 host 10.10.70.10 range 49152 65535
+ permit udp 10.20.10.0 0.0.0.255 host 10.10.70.10 eq ntp
+ permit icmp 10.20.10.0 0.0.0.255 host 10.10.70.10
+ permit icmp 10.20.10.0 0.0.0.255 host 10.10.60.10 echo-reply
+ permit tcp 10.20.10.0 0.0.0.255 eq 22 host 10.10.60.10 established
+ permit udp 10.20.10.0 0.0.0.255 eq snmp host 10.10.60.10
+ deny   ip 10.20.10.0 0.0.0.255 10.10.0.0 0.0.255.255
+ deny   ip 10.20.10.0 0.0.0.255 10.255.0.0 0.0.0.255
+ deny   ip 10.20.10.0 0.0.0.255 10.20.0.0 0.0.255.255
+ deny   ip 10.20.10.0 0.0.0.255 169.254.255.0 0.0.0.3
+ permit ip 10.20.10.0 0.0.0.255 any
+ deny   ip any any log
+ip access-list extended VLAN180-IN
+ permit icmp 10.20.80.0 0.0.0.255 10.20.80.0 0.0.0.255
+ permit udp 10.20.80.0 0.0.0.255 host 10.20.80.1 eq ntp
+ permit tcp 10.20.80.0 0.0.0.255 eq 22 host 10.20.80.1 established
+ permit tcp 10.20.80.0 0.0.0.255 eq 22 host 10.10.60.10 established
+ permit udp 10.20.80.0 0.0.0.255 eq snmp host 10.10.60.10
+ permit icmp 10.20.80.0 0.0.0.255 host 10.10.60.10 echo-reply
+ deny   ip any any log
+!
+ipv6 route ::/0 FD10:20:10:FF::2
+!
+!
+!
+snmp-server group MON-RO v3 priv read MGMT-VIEW access ipv6 SNMP-MGR6 SNMP-MGR
+snmp-server view MGMT-VIEW iso included
+!
+ipv6 access-list MGMT-VTY-IN6
+ permit ipv6 host FD10:10:10:60::10 any
+ permit ipv6 host FD10:20:10:80::1 any
+ deny ipv6 any any log
+!
+ipv6 access-list SNMP-MGR6
+ permit ipv6 host FD10:10:10:60::10 any
+!
+ipv6 access-list VLAN110-IN6
+ permit icmp FE80::/10 any
+ permit icmp host :: any
+ permit icmp FD10:20:10:10::/64 FF02::/16
+ permit icmp FD10:20:10:10::/64 FD10:20:10:10::/64
+ permit udp FD10:20:10:10::/64 host FD10:10:10:70::10 eq domain
+ permit tcp FD10:20:10:10::/64 host FD10:10:10:70::10 eq domain
+ permit udp FD10:20:10:10::/64 host FD10:10:10:70::10 eq 88
+ permit tcp FD10:20:10:10::/64 host FD10:10:10:70::10 eq 88
+ permit udp FD10:20:10:10::/64 host FD10:10:10:70::10 eq 464
+ permit tcp FD10:20:10:10::/64 host FD10:10:10:70::10 eq 464
+ permit udp FD10:20:10:10::/64 host FD10:10:10:70::10 eq 389
+ permit tcp FD10:20:10:10::/64 host FD10:10:10:70::10 eq 389
+ permit tcp FD10:20:10:10::/64 host FD10:10:10:70::10 eq 636
+ permit tcp FD10:20:10:10::/64 host FD10:10:10:70::10 eq 3268
+ permit tcp FD10:20:10:10::/64 host FD10:10:10:70::10 eq 3269
+ permit tcp FD10:20:10:10::/64 host FD10:10:10:70::10 eq 445
+ permit tcp FD10:20:10:10::/64 host FD10:10:10:70::10 eq 135
+ permit tcp FD10:20:10:10::/64 host FD10:10:10:70::10 range 49152 65535
+ permit udp FD10:20:10:10::/64 host FD10:10:10:70::10 eq ntp
+ permit icmp FD10:20:10:10::/64 host FD10:10:10:70::10
+ permit icmp FD10:20:10:10::/64 host FD10:10:10:60::10 echo-reply
+ permit tcp FD10:20:10:10::/64 eq 22 host FD10:10:10:60::10 established
+ permit udp FD10:20:10:10::/64 eq snmp host FD10:10:10:60::10
+ deny ipv6 FD10:20:10:10::/64 FD10:10:10::/48
+ deny ipv6 FD10:20:10:10::/64 FD10:20:10::/48
+ deny ipv6 FD10:20:10:10::/64 FD10:FF::/64
+ permit ipv6 FD10:20:10:10::/64 any
+ deny ipv6 any any log
+!
+ipv6 access-list VLAN180-IN6
+ permit icmp FE80::/10 any
+ permit icmp host :: any
+ permit icmp FD10:20:10:80::/64 FF02::/16
+ permit icmp FD10:20:10:80::/64 FD10:20:10:80::/64
+ permit tcp FD10:20:10:80::/64 eq 22 host FD10:20:10:80::1 established
+ permit tcp FD10:20:10:80::/64 eq 22 host FD10:10:10:60::10 established
+ permit udp FD10:20:10:80::/64 eq snmp host FD10:10:10:60::10
+ permit icmp FD10:20:10:80::/64 host FD10:10:10:60::10 echo-reply
+ deny ipv6 any any log
+!
+control-plane
+!
+banner login ^C
+AUTHORIZED ACCESS ONLY. Activity is monitored and logged.
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ access-class MGMT-VTY-IN in
+ ipv6 access-class MGMT-VTY-IN6 in
+ logging synchronous
+ login local
+ transport input ssh
+line vty 5 15
+ access-class MGMT-VTY-IN in
+ ipv6 access-class MGMT-VTY-IN6 in
+ logging synchronous
+ login local
+ transport input ssh
+!
+ntp source Vlan910
+ntp server 10.20.255.2
+!
+end

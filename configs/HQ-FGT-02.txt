@@ -1,0 +1,47 @@
+# HQ-FGT-02: sanitized from the device export (December 2026). Secrets replaced by <PLACEHOLDERS>.
+# Per-unit sections only. port1 updated 2026-12-22 (TS-028 fixed).
+#
+HQ-FGT-02 # show system global
+config system global
+    set admin-lockout-duration 300
+    set admin-lockout-threshold 5
+    set admintimeout 10
+    set alias "FortiGate-VM64-KVM"
+    set hostname "HQ-FGT-02"
+    set timezone 57
+end
+
+HQ-FGT-02 # show system ha
+config system ha
+    set group-name "HQ-CLUSTER"
+    set mode a-p
+    set password <HA-PASSWORD>
+    set hbdev "port4" 100 "port5" 50
+    set session-pickup enable
+    set ha-mgmt-status enable
+    config ha-mgmt-interfaces
+        edit 1
+            set interface "port1"
+            set gateway 10.10.80.1
+            set gateway6 fe80::5:73ff:fea0:438
+        next
+    end
+    set override disable
+    set priority 100
+    set monitor "port2"
+end
+
+HQ-FGT-02 # show system interface port1
+config system interface
+    edit "port1"
+        set ip 10.10.80.22 255.255.255.0
+        set allowaccess ping ssh
+        set type physical
+        set description "HA-MGMT-VLAN80"
+        set snmp-index 1
+        config ipv6
+            set ip6-address fd10:10:10:80::22/64
+            set ip6-allowaccess ping ssh
+        end
+    next
+end

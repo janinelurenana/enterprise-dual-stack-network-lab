@@ -1,0 +1,310 @@
+# BR-FGT-01: sanitized from the device export (December 2026). Secrets replaced by <PLACEHOLDERS>.
+#
+BR-FGT-01 # get system status
+Version: FortiGate-VM64-KVM v7.0.9,build0444,221121 (GA.M)
+Virus-DB: 1.00000(2018-04-09 18:07)
+Extended DB: 1.00000(2018-04-09 18:07)
+Extreme DB: 1.00000(2018-04-09 18:07)
+AV AI/ML Model: 0.00000(2001-01-01 00:00)
+IPS-DB: 6.00741(2015-12-01 02:30)
+IPS-ETDB: 6.00741(2015-12-01 02:30)
+APP-DB: 6.00741(2015-12-01 02:30)
+INDUSTRIAL-DB: 6.00741(2015-12-01 02:30)
+IPS Malicious URL Database: 1.00001(2015-01-01 01:01)
+Serial-Number: <REDACTED>
+License Status: Valid
+Evaluation License Expires: Fri Jan  1 02:26:18 2027
+VM Resources: 1 CPU/1 allowed, 2007 MB RAM/2048 MB allowed
+Log hard disk: Not available
+Hostname: BR-FGT-01
+Operation Mode: NAT
+Current virtual domain: root
+Max number of virtual domains: 1
+Virtual domains status: 1 in NAT mode, 0 in TP mode
+Virtual domain configuration: disable
+FIPS-CC mode: disable
+Current HA mode: standalone
+Branch point: 0444
+Release Version Information: GA
+FortiOS x86-64: Yes
+System time: Mon Dec 21 04:50:22 2026
+Last reboot reason: power cycle
+
+BR-FGT-01 # show system global
+config system global
+    set admin-lockout-duration 300
+    set admin-lockout-threshold 5
+    set admintimeout 10
+    set alias "FortiGate-VM64-KVM"
+    set hostname "BR-FGT-01"
+    set timezone 04
+end
+
+BR-FGT-01 # show system ntp
+config system ntp
+    set ntpsync enable
+    set type custom
+    config ntpserver
+        edit 1
+            set server "pool.ntp.org"
+        next
+    end
+    set server-mode enable
+    set interface "port2"
+end
+
+BR-FGT-01 # show system admin admin
+config system admin
+    edit "admin"
+        set trusthost1 10.10.60.10 255.255.255.255
+        set ip6-trusthost1 fd10:10:10:60::10/128
+        set accprofile "super_admin"
+        set vdom "root"
+        set password <ADMIN-PASSWORD-HASH>
+    next
+end
+
+BR-FGT-01 # show system interface port2
+config system interface
+    edit "port2"
+        set vdom "root"
+        set ip 10.20.255.2 255.255.255.252
+        set allowaccess ping ssh
+        set type physical
+        set description "TRANSIT-VLAN910"
+        set snmp-index 2
+        config ipv6
+            set ip6-address fd10:20:10:ff::2/64
+            set ip6-allowaccess ping ssh
+        end
+    next
+end
+
+BR-FGT-01 # show system interface port6
+config system interface
+    edit "port6"
+        set vdom "root"
+        set mode dhcp
+        set allowaccess ping
+        set type physical
+        set description "WAN-NAT"
+        set lldp-reception enable
+        set role wan
+        set snmp-index 6
+    next
+end
+
+BR-FGT-01 # show system interface VPN-HQ
+config system interface
+    edit "VPN-HQ"
+        set vdom "root"
+        set ip 169.254.255.2 255.255.255.255
+        set allowaccess ping ssh
+        set type tunnel
+        set remote-ip 169.254.255.1 255.255.255.252
+        set snmp-index 15
+        config ipv6
+            set ip6-address fd10:ff::2/64
+            set ip6-allowaccess ping ssh
+        end
+        set interface "port6"
+    next
+end
+
+BR-FGT-01 # show router static
+config router static
+    edit 1
+        set dst 10.20.0.0 255.255.0.0
+        set gateway 10.20.255.1
+        set device "port2"
+    next
+    edit 2
+        set dst 10.10.0.0 255.255.0.0
+        set device "VPN-HQ"
+    next
+    edit 3
+        set dst 10.10.0.0 255.255.0.0
+        set distance 254
+        set blackhole enable
+    next
+end
+
+BR-FGT-01 # show router static6
+config router static6
+    edit 1
+        set dst fd10:20:10::/48
+        set gateway fd10:20:10:ff::1
+        set device "port2"
+    next
+    edit 2
+        set dst fd10:10:10::/48
+        set device "VPN-HQ"
+    next
+    edit 3
+        set dst fd10:10:10::/48
+        set distance 254
+        set blackhole enable
+    next
+end
+
+BR-FGT-01 # show firewall policy
+config firewall policy
+    edit 10
+        set name "BR-USERS-INTERNET"
+        set uuid bcf9772e-fa06-51f1-40fe-807115ed5114
+        set srcintf "port2"
+        set dstintf "port6"
+        set action accept
+        set srcaddr "BR-USERS"
+        set dstaddr "all"
+        set schedule "always"
+        set service "HTTP" "HTTPS" "PING"
+        set logtraffic all
+        set nat enable
+    next
+    edit 30
+        set name "BR-USERS-INTERNET-v6"
+        set uuid bd0e9d5c-fa06-51f1-20d0-c7e7231e3766
+        set srcintf "port2"
+        set dstintf "port6"
+        set action accept
+        set srcaddr6 "BR-USERS-v6"
+        set dstaddr6 "all"
+        set schedule "always"
+        set service "HTTP" "HTTPS" "PING6"
+        set logtraffic all
+    next
+    edit 20
+        set name "BR-TO-HQ-DC01"
+        set uuid 3d14f87c-fa0f-51f1-7008-c0c251942647
+        set srcintf "port2"
+        set dstintf "VPN-HQ"
+        set action accept
+        set srcaddr "BR-USERS"
+        set dstaddr "HQ-DC01"
+        set schedule "always"
+        set service "PING" "AD-SERVICES"
+        set logtraffic all
+    next
+    edit 21
+        set name "HQ-ADMIN-TO-BR"
+        set uuid 3d2662f6-fa0f-51f1-4d58-7da96b950b78
+        set srcintf "VPN-HQ"
+        set dstintf "port2"
+        set action accept
+        set srcaddr "HQ-JUMPHOST"
+        set dstaddr "BR-USERS" "BR-MGMT"
+        set schedule "always"
+        set service "PING" "SSH" "SNMP"
+        set logtraffic all
+    next
+    edit 22
+        set name "BR-TO-HQ-DC01-v6"
+        set uuid 65c381b6-fa15-51f1-76c8-9b37211f8af0
+        set srcintf "port2"
+        set dstintf "VPN-HQ"
+        set action accept
+        set srcaddr6 "BR-USERS-v6"
+        set dstaddr6 "HQ-DC01-v6"
+        set schedule "always"
+        set service "PING6" "AD-SERVICES"
+        set logtraffic all
+    next
+    edit 23
+        set name "HQ-ADMIN-TO-BR-v6"
+        set uuid 65d286f2-fa15-51f1-2284-4a1810389aee
+        set srcintf "VPN-HQ"
+        set dstintf "port2"
+        set action accept
+        set srcaddr6 "HQ-JUMPHOST-v6"
+        set dstaddr6 "BR-USERS-v6" "BR-MGMT-v6"
+        set schedule "always"
+        set service "PING6" "SSH" "SNMP"
+        set logtraffic all
+    next
+end
+
+BR-FGT-01 # show firewall service custom AD-SERVICES
+config firewall service custom
+    edit "AD-SERVICES"
+        set tcp-portrange 53 88 464 389 636 3268 3269 445 135 49152-65535
+        set udp-portrange 53 88 464 389 123
+    next
+end
+
+BR-FGT-01 # show vpn ipsec phase1-interface
+config vpn ipsec phase1-interface
+    edit "VPN-HQ"
+        set interface "port6"
+        set ike-version 2
+        set peertype any
+        set net-device disable
+        set proposal des-sha256
+        set localid "BR-FGT-01"
+        set dpd on-idle
+        set dhgrp 14
+        set remote-gw 192.168.122.126
+        set psksecret <VPN-PSK>
+        set dpd-retryinterval 5
+    next
+end
+
+BR-FGT-01 # show vpn ipsec phase2-interface
+config vpn ipsec phase2-interface
+    edit "VPN-HQ-v4"
+        set phase1name "VPN-HQ"
+        set proposal des-sha256
+        set dhgrp 14
+        set auto-negotiate enable
+        set keylifeseconds 3600
+    next
+    edit "VPN-HQ-v6"
+        set phase1name "VPN-HQ"
+        set proposal des-sha256
+        set dhgrp 14
+        set auto-negotiate enable
+        set src-addr-type subnet6
+        set dst-addr-type subnet6
+        set keylifeseconds 3600
+    next
+end
+
+BR-FGT-01 # show log memory setting
+config log memory setting
+    set status enable
+end
+
+BR-FGT-01 # show log setting
+config log setting
+    set fwpolicy-implicit-log enable
+end
+
+# Address objects (exported 2026-12-22; factory objects and UUIDs omitted)
+config firewall address
+    edit "BR-USERS"
+        set subnet 10.20.10.0 255.255.255.0
+    next
+    edit "BR-MGMT"
+        set subnet 10.20.80.0 255.255.255.0
+    next
+    edit "HQ-DC01"
+        set subnet 10.10.70.10 255.255.255.255
+    next
+    edit "HQ-JUMPHOST"
+        set subnet 10.10.60.10 255.255.255.255
+    next
+end
+config firewall address6
+    edit "BR-USERS-v6"
+        set ip6 fd10:20:10:10::/64
+    next
+    edit "BR-MGMT-v6"
+        set ip6 fd10:20:10:80::/64
+    next
+    edit "HQ-DC01-v6"
+        set ip6 fd10:10:10:70::10/128
+    next
+    edit "HQ-JUMPHOST-v6"
+        set ip6 fd10:10:10:60::10/128
+    next
+end

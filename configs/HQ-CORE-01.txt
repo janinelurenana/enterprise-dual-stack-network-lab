@@ -1,0 +1,921 @@
+! HQ-CORE-01: sanitized from the device export (December 2026). Secrets replaced by <PLACEHOLDERS>.
+! Cisco's default IOSv 'exec'/'incoming' banners removed. SNMPv3 users are not shown by running-config.
+!
+HQ-CORE-01#show running-config
+Building configuration...
+
+Current configuration : 37400 bytes
+!
+! Last configuration change at 12:10:29 UTC Mon Dec 21 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+service compress-config
+!
+hostname HQ-CORE-01
+!
+boot-start-marker
+boot-end-marker
+!
+!
+logging buffered 32768 informational
+logging console warnings
+enable secret <ENABLE-SECRET>
+!
+username netadmin privilege 15 secret <NETADMIN-PASSWORD>
+no aaa new-model
+!
+!
+!
+!
+!
+vtp mode transparent
+!
+!
+!
+no ip domain-lookup
+ip domain-name corp.example.test
+ip cef
+ipv6 unicast-routing
+ipv6 cef
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree portfast edge bpduguard default
+spanning-tree extend system-id
+spanning-tree vlan 10,30,50,70,900 priority 4096
+spanning-tree vlan 20,40,60,80 priority 8192
+!
+!
+vlan 10
+ name HR
+!
+vlan 20
+ name FINANCE
+!
+vlan 30
+ name SALES
+!
+vlan 40
+ name ENGINEERING
+!
+vlan 50
+ name EXECUTIVE
+!
+vlan 60
+ name IT-ADMIN
+!
+vlan 70
+ name SERVER
+!
+vlan 80
+ name MGMT
+!
+vlan 900
+ name TRANSIT
+!
+vlan 999
+ name BLACKHOLE
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ description Inter-core trunk to HQ-CORE-02
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,80,900
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet0/0
+ description Po1 member to HQ-CORE-02
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,80,900
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+ channel-group 1 mode active
+!
+interface GigabitEthernet0/1
+ description Po1 member to HQ-CORE-02
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,80,900
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+ channel-group 1 mode active
+!
+interface GigabitEthernet0/2
+ description To HQ-ACC-01 Gi0/0
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,80
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+ spanning-tree guard root
+!
+interface GigabitEthernet0/3
+ description To HQ-ACC-02 Gi0/0
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,80
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+ spanning-tree guard root
+!
+interface GigabitEthernet1/0
+ description To HQ-ACC-03 Gi0/0
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,80
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+ spanning-tree guard root
+!
+interface GigabitEthernet1/1
+ description To HQ-ACC-04 Gi0/0
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,80
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+ spanning-tree guard root
+!
+interface GigabitEthernet1/2
+ description To HQ-FGT-01 port2 (transit VLAN 900)
+ switchport access vlan 900
+ switchport mode access
+ switchport nonegotiate
+ negotiation auto
+ no cdp enable
+ spanning-tree portfast edge
+!
+interface GigabitEthernet1/3
+ description To HQ-FGT-01 port1 (mgmt VLAN 80)
+ switchport access vlan 80
+ switchport mode access
+ switchport nonegotiate
+ negotiation auto
+ no cdp enable
+ spanning-tree portfast edge
+!
+interface GigabitEthernet2/0
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet2/1
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet2/2
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet2/3
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet3/0
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet3/1
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet3/2
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet3/3
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface Vlan10
+ description HR gateway
+ ip address 10.10.10.2 255.255.255.0
+ ip access-group VLAN10-IN in
+ ip helper-address 10.10.70.10
+ standby version 2
+ standby 10 ip 10.10.10.1
+ standby 10 priority 110
+ standby 10 preempt delay minimum 60
+ standby 10 authentication md5 key-string <HSRP-KEY>
+ standby 1010 ipv6 autoconfig
+ standby 1010 ipv6 FD10:10:10:10::1/64
+ standby 1010 priority 110
+ standby 1010 preempt delay minimum 60
+ standby 1010 authentication md5 key-string <HSRP-KEY>
+ ipv6 address FD10:10:10:10::2/64
+ ipv6 traffic-filter VLAN10-IN6 in
+!
+interface Vlan20
+ description FINANCE gateway
+ ip address 10.10.20.2 255.255.255.0
+ ip access-group VLAN20-IN in
+ ip helper-address 10.10.70.10
+ standby version 2
+ standby 20 ip 10.10.20.1
+ standby 20 preempt delay minimum 60
+ standby 20 authentication md5 key-string <HSRP-KEY>
+ standby 1020 ipv6 autoconfig
+ standby 1020 preempt delay minimum 60
+ standby 1020 authentication md5 key-string <HSRP-KEY>
+ ipv6 address FD10:10:10:20::2/64
+ ipv6 traffic-filter VLAN20-IN6 in
+!
+interface Vlan30
+ description SALES gateway
+ ip address 10.10.30.2 255.255.255.0
+ ip access-group VLAN30-IN in
+ ip helper-address 10.10.70.10
+ standby version 2
+ standby 30 ip 10.10.30.1
+ standby 30 priority 110
+ standby 30 preempt delay minimum 60
+ standby 30 authentication md5 key-string <HSRP-KEY>
+ standby 1030 ipv6 autoconfig
+ standby 1030 priority 110
+ standby 1030 preempt delay minimum 60
+ standby 1030 authentication md5 key-string <HSRP-KEY>
+ ipv6 address FD10:10:10:30::2/64
+ ipv6 traffic-filter VLAN30-IN6 in
+!
+interface Vlan40
+ description ENGINEERING gateway
+ ip address 10.10.40.2 255.255.255.0
+ ip access-group VLAN40-IN in
+ ip helper-address 10.10.70.10
+ standby version 2
+ standby 40 ip 10.10.40.1
+ standby 40 preempt delay minimum 60
+ standby 40 authentication md5 key-string <HSRP-KEY>
+ standby 1040 ipv6 autoconfig
+ standby 1040 preempt delay minimum 60
+ standby 1040 authentication md5 key-string <HSRP-KEY>
+ ipv6 address FD10:10:10:40::2/64
+ ipv6 traffic-filter VLAN40-IN6 in
+!
+interface Vlan50
+ description EXECUTIVE gateway
+ ip address 10.10.50.2 255.255.255.0
+ ip access-group VLAN50-IN in
+ ip helper-address 10.10.70.10
+ standby version 2
+ standby 50 ip 10.10.50.1
+ standby 50 priority 110
+ standby 50 preempt delay minimum 60
+ standby 50 authentication md5 key-string <HSRP-KEY>
+ standby 1050 ipv6 autoconfig
+ standby 1050 priority 110
+ standby 1050 preempt delay minimum 60
+ standby 1050 authentication md5 key-string <HSRP-KEY>
+ ipv6 address FD10:10:10:50::2/64
+ ipv6 traffic-filter VLAN50-IN6 in
+!
+interface Vlan60
+ description IT-ADMIN gateway
+ ip address 10.10.60.2 255.255.255.0
+ ip access-group VLAN60-IN in
+ ip helper-address 10.10.70.10
+ standby version 2
+ standby 60 ip 10.10.60.1
+ standby 60 preempt delay minimum 60
+ standby 60 authentication md5 key-string <HSRP-KEY>
+ standby 1060 ipv6 autoconfig
+ standby 1060 preempt delay minimum 60
+ standby 1060 authentication md5 key-string <HSRP-KEY>
+ ipv6 address FD10:10:10:60::2/64
+ ipv6 traffic-filter VLAN60-IN6 in
+!
+interface Vlan70
+ description SERVER gateway
+ ip address 10.10.70.2 255.255.255.0
+ ip access-group VLAN70-IN in
+ standby version 2
+ standby 70 ip 10.10.70.1
+ standby 70 priority 110
+ standby 70 preempt delay minimum 60
+ standby 70 authentication md5 key-string <HSRP-KEY>
+ standby 1070 ipv6 autoconfig
+ standby 1070 priority 110
+ standby 1070 preempt delay minimum 60
+ standby 1070 authentication md5 key-string <HSRP-KEY>
+ ipv6 address FD10:10:10:70::2/64
+ ipv6 traffic-filter VLAN70-IN6 in
+!
+interface Vlan80
+ description MGMT gateway
+ ip address 10.10.80.2 255.255.255.0
+ ip access-group VLAN80-IN in
+ standby version 2
+ standby 80 ip 10.10.80.1
+ standby 80 preempt delay minimum 60
+ standby 80 authentication md5 key-string <HSRP-KEY>
+ standby 1080 ipv6 autoconfig
+ standby 1080 preempt delay minimum 60
+ standby 1080 authentication md5 key-string <HSRP-KEY>
+ ipv6 address FD10:10:10:80::2/64
+ ipv6 traffic-filter VLAN80-IN6 in
+!
+interface Vlan900
+ description TRANSIT to FGT cluster
+ ip address 10.255.0.2 255.255.255.0
+ standby version 2
+ standby 900 ip 10.255.0.1
+ standby 900 priority 110
+ standby 900 preempt delay minimum 60
+ standby 900 authentication md5 key-string <HSRP-KEY>
+ standby 1900 ipv6 autoconfig
+ standby 1900 priority 110
+ standby 1900 preempt delay minimum 60
+ standby 1900 authentication md5 key-string <HSRP-KEY>
+ ipv6 address FD10:10:10:FF::2/64
+ ipv6 nd ra suppress
+!
+ip forward-protocol nd
+no ip forward-protocol udp tftp
+no ip forward-protocol udp domain
+no ip forward-protocol udp time
+no ip forward-protocol udp netbios-ns
+no ip forward-protocol udp netbios-dgm
+no ip forward-protocol udp tacacs
+!
+no ip http server
+no ip http secure-server
+!
+ip route 0.0.0.0 0.0.0.0 10.255.0.10
+ip ssh time-out 60
+ip ssh version 2
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+!
+ip access-list standard MGMT-VTY-IN
+ permit 10.10.60.10
+ permit 10.10.80.2
+ permit 10.10.80.3
+ deny   any log
+ip access-list standard SNMP-MGR
+ permit 10.10.60.10
+!
+ip access-list extended VLAN10-IN
+ remark DHCP client to server (broadcast discover and unicast renew)
+ permit udp any eq bootpc any eq bootps
+ remark HSRP v2 hellos from the peer core
+ permit udp any host 224.0.0.102 eq 1985
+ remark ICMP to the VLAN 10 gateway addresses only
+ permit icmp 10.10.10.0 0.0.0.255 10.10.10.0 0.0.0.255
+ remark DC01 services: DNS, Kerberos, kpasswd, LDAP, LDAPS, GC, SMB, RPC, NTP, ICMP
+ permit udp 10.10.10.0 0.0.0.255 host 10.10.70.10 eq domain
+ permit tcp 10.10.10.0 0.0.0.255 host 10.10.70.10 eq domain
+ permit udp 10.10.10.0 0.0.0.255 host 10.10.70.10 eq 88
+ permit tcp 10.10.10.0 0.0.0.255 host 10.10.70.10 eq 88
+ permit udp 10.10.10.0 0.0.0.255 host 10.10.70.10 eq 464
+ permit tcp 10.10.10.0 0.0.0.255 host 10.10.70.10 eq 464
+ permit udp 10.10.10.0 0.0.0.255 host 10.10.70.10 eq 389
+ permit tcp 10.10.10.0 0.0.0.255 host 10.10.70.10 eq 389
+ permit tcp 10.10.10.0 0.0.0.255 host 10.10.70.10 eq 636
+ permit tcp 10.10.10.0 0.0.0.255 host 10.10.70.10 eq 3268
+ permit tcp 10.10.10.0 0.0.0.255 host 10.10.70.10 eq 3269
+ permit tcp 10.10.10.0 0.0.0.255 host 10.10.70.10 eq 445
+ permit tcp 10.10.10.0 0.0.0.255 host 10.10.70.10 eq 135
+ permit tcp 10.10.10.0 0.0.0.255 host 10.10.70.10 range 49152 65535
+ permit udp 10.10.10.0 0.0.0.255 host 10.10.70.10 eq ntp
+ permit icmp 10.10.10.0 0.0.0.255 host 10.10.70.10
+ remark Replies to VLAN 60 (IT-ADMIN reaches clients with ICMP and RDP)
+ permit icmp 10.10.10.0 0.0.0.255 10.10.60.0 0.0.0.255 echo-reply
+ permit tcp 10.10.10.0 0.0.0.255 eq 3389 10.10.60.0 0.0.0.255 established
+ remark Everything else internal is denied (branch 10.20.0.0/16: revisit in Phase 9)
+ deny   ip 10.10.10.0 0.0.0.255 10.10.0.0 0.0.255.255
+ deny   ip 10.10.10.0 0.0.0.255 10.255.0.0 0.0.0.255
+ deny   ip 10.10.10.0 0.0.0.255 10.20.0.0 0.0.255.255
+ remark Internet via the FortiGate, source must be VLAN 10 (anti-spoof)
+ permit ip 10.10.10.0 0.0.0.255 any
+ deny   ip any any log
+ip access-list extended VLAN20-IN
+ permit udp any eq bootpc any eq bootps
+ permit udp any host 224.0.0.102 eq 1985
+ permit icmp 10.10.20.0 0.0.0.255 10.10.20.0 0.0.0.255
+ permit udp 10.10.20.0 0.0.0.255 host 10.10.70.10 eq domain
+ permit tcp 10.10.20.0 0.0.0.255 host 10.10.70.10 eq domain
+ permit udp 10.10.20.0 0.0.0.255 host 10.10.70.10 eq 88
+ permit tcp 10.10.20.0 0.0.0.255 host 10.10.70.10 eq 88
+ permit udp 10.10.20.0 0.0.0.255 host 10.10.70.10 eq 464
+ permit tcp 10.10.20.0 0.0.0.255 host 10.10.70.10 eq 464
+ permit udp 10.10.20.0 0.0.0.255 host 10.10.70.10 eq 389
+ permit tcp 10.10.20.0 0.0.0.255 host 10.10.70.10 eq 389
+ permit tcp 10.10.20.0 0.0.0.255 host 10.10.70.10 eq 636
+ permit tcp 10.10.20.0 0.0.0.255 host 10.10.70.10 eq 3268
+ permit tcp 10.10.20.0 0.0.0.255 host 10.10.70.10 eq 3269
+ permit tcp 10.10.20.0 0.0.0.255 host 10.10.70.10 eq 445
+ permit tcp 10.10.20.0 0.0.0.255 host 10.10.70.10 eq 135
+ permit tcp 10.10.20.0 0.0.0.255 host 10.10.70.10 range 49152 65535
+ permit udp 10.10.20.0 0.0.0.255 host 10.10.70.10 eq ntp
+ permit icmp 10.10.20.0 0.0.0.255 host 10.10.70.10
+ permit icmp 10.10.20.0 0.0.0.255 10.10.60.0 0.0.0.255 echo-reply
+ permit tcp 10.10.20.0 0.0.0.255 eq 3389 10.10.60.0 0.0.0.255 established
+ deny   ip 10.10.20.0 0.0.0.255 10.10.0.0 0.0.255.255
+ deny   ip 10.10.20.0 0.0.0.255 10.255.0.0 0.0.0.255
+ deny   ip 10.10.20.0 0.0.0.255 10.20.0.0 0.0.255.255
+ permit ip 10.10.20.0 0.0.0.255 any
+ deny   ip any any log
+ip access-list extended VLAN30-IN
+ permit udp any eq bootpc any eq bootps
+ permit udp any host 224.0.0.102 eq 1985
+ permit icmp 10.10.30.0 0.0.0.255 10.10.30.0 0.0.0.255
+ permit udp 10.10.30.0 0.0.0.255 host 10.10.70.10 eq domain
+ permit tcp 10.10.30.0 0.0.0.255 host 10.10.70.10 eq domain
+ permit udp 10.10.30.0 0.0.0.255 host 10.10.70.10 eq 88
+ permit tcp 10.10.30.0 0.0.0.255 host 10.10.70.10 eq 88
+ permit udp 10.10.30.0 0.0.0.255 host 10.10.70.10 eq 464
+ permit tcp 10.10.30.0 0.0.0.255 host 10.10.70.10 eq 464
+ permit udp 10.10.30.0 0.0.0.255 host 10.10.70.10 eq 389
+ permit tcp 10.10.30.0 0.0.0.255 host 10.10.70.10 eq 389
+ permit tcp 10.10.30.0 0.0.0.255 host 10.10.70.10 eq 636
+ permit tcp 10.10.30.0 0.0.0.255 host 10.10.70.10 eq 3268
+ permit tcp 10.10.30.0 0.0.0.255 host 10.10.70.10 eq 3269
+ permit tcp 10.10.30.0 0.0.0.255 host 10.10.70.10 eq 445
+ permit tcp 10.10.30.0 0.0.0.255 host 10.10.70.10 eq 135
+ permit tcp 10.10.30.0 0.0.0.255 host 10.10.70.10 range 49152 65535
+ permit udp 10.10.30.0 0.0.0.255 host 10.10.70.10 eq ntp
+ permit icmp 10.10.30.0 0.0.0.255 host 10.10.70.10
+ permit icmp 10.10.30.0 0.0.0.255 10.10.60.0 0.0.0.255 echo-reply
+ permit tcp 10.10.30.0 0.0.0.255 eq 3389 10.10.60.0 0.0.0.255 established
+ deny   ip 10.10.30.0 0.0.0.255 10.10.0.0 0.0.255.255
+ deny   ip 10.10.30.0 0.0.0.255 10.255.0.0 0.0.0.255
+ deny   ip 10.10.30.0 0.0.0.255 10.20.0.0 0.0.255.255
+ permit ip 10.10.30.0 0.0.0.255 any
+ deny   ip any any log
+ip access-list extended VLAN40-IN
+ permit udp any eq bootpc any eq bootps
+ permit udp any host 224.0.0.102 eq 1985
+ permit icmp 10.10.40.0 0.0.0.255 10.10.40.0 0.0.0.255
+ permit udp 10.10.40.0 0.0.0.255 host 10.10.70.10 eq domain
+ permit tcp 10.10.40.0 0.0.0.255 host 10.10.70.10 eq domain
+ permit udp 10.10.40.0 0.0.0.255 host 10.10.70.10 eq 88
+ permit tcp 10.10.40.0 0.0.0.255 host 10.10.70.10 eq 88
+ permit udp 10.10.40.0 0.0.0.255 host 10.10.70.10 eq 464
+ permit tcp 10.10.40.0 0.0.0.255 host 10.10.70.10 eq 464
+ permit udp 10.10.40.0 0.0.0.255 host 10.10.70.10 eq 389
+ permit tcp 10.10.40.0 0.0.0.255 host 10.10.70.10 eq 389
+ permit tcp 10.10.40.0 0.0.0.255 host 10.10.70.10 eq 636
+ permit tcp 10.10.40.0 0.0.0.255 host 10.10.70.10 eq 3268
+ permit tcp 10.10.40.0 0.0.0.255 host 10.10.70.10 eq 3269
+ permit tcp 10.10.40.0 0.0.0.255 host 10.10.70.10 eq 445
+ permit tcp 10.10.40.0 0.0.0.255 host 10.10.70.10 eq 135
+ permit tcp 10.10.40.0 0.0.0.255 host 10.10.70.10 range 49152 65535
+ permit udp 10.10.40.0 0.0.0.255 host 10.10.70.10 eq ntp
+ permit icmp 10.10.40.0 0.0.0.255 host 10.10.70.10
+ permit icmp 10.10.40.0 0.0.0.255 10.10.60.0 0.0.0.255 echo-reply
+ permit tcp 10.10.40.0 0.0.0.255 eq 3389 10.10.60.0 0.0.0.255 established
+ deny   ip 10.10.40.0 0.0.0.255 10.10.0.0 0.0.255.255
+ deny   ip 10.10.40.0 0.0.0.255 10.255.0.0 0.0.0.255
+ deny   ip 10.10.40.0 0.0.0.255 10.20.0.0 0.0.255.255
+ permit ip 10.10.40.0 0.0.0.255 any
+ deny   ip any any log
+ip access-list extended VLAN50-IN
+ permit udp any eq bootpc any eq bootps
+ permit udp any host 224.0.0.102 eq 1985
+ permit icmp 10.10.50.0 0.0.0.255 10.10.50.0 0.0.0.255
+ permit udp 10.10.50.0 0.0.0.255 host 10.10.70.10 eq domain
+ permit tcp 10.10.50.0 0.0.0.255 host 10.10.70.10 eq domain
+ permit udp 10.10.50.0 0.0.0.255 host 10.10.70.10 eq 88
+ permit tcp 10.10.50.0 0.0.0.255 host 10.10.70.10 eq 88
+ permit udp 10.10.50.0 0.0.0.255 host 10.10.70.10 eq 464
+ permit tcp 10.10.50.0 0.0.0.255 host 10.10.70.10 eq 464
+ permit udp 10.10.50.0 0.0.0.255 host 10.10.70.10 eq 389
+ permit tcp 10.10.50.0 0.0.0.255 host 10.10.70.10 eq 389
+ permit tcp 10.10.50.0 0.0.0.255 host 10.10.70.10 eq 636
+ permit tcp 10.10.50.0 0.0.0.255 host 10.10.70.10 eq 3268
+ permit tcp 10.10.50.0 0.0.0.255 host 10.10.70.10 eq 3269
+ permit tcp 10.10.50.0 0.0.0.255 host 10.10.70.10 eq 445
+ permit tcp 10.10.50.0 0.0.0.255 host 10.10.70.10 eq 135
+ permit tcp 10.10.50.0 0.0.0.255 host 10.10.70.10 range 49152 65535
+ permit udp 10.10.50.0 0.0.0.255 host 10.10.70.10 eq ntp
+ permit icmp 10.10.50.0 0.0.0.255 host 10.10.70.10
+ permit icmp 10.10.50.0 0.0.0.255 10.10.60.0 0.0.0.255 echo-reply
+ permit tcp 10.10.50.0 0.0.0.255 eq 3389 10.10.60.0 0.0.0.255 established
+ deny   ip 10.10.50.0 0.0.0.255 10.10.0.0 0.0.255.255
+ deny   ip 10.10.50.0 0.0.0.255 10.255.0.0 0.0.0.255
+ deny   ip 10.10.50.0 0.0.0.255 10.20.0.0 0.0.255.255
+ permit ip 10.10.50.0 0.0.0.255 any
+ deny   ip any any log
+ip access-list extended VLAN60-IN
+ permit udp any eq bootpc any eq bootps
+ permit udp any host 224.0.0.102 eq 1985
+ permit icmp 10.10.60.0 0.0.0.255 10.10.60.0 0.0.0.255
+ permit tcp host 10.10.60.10 10.10.60.0 0.0.0.255 eq 22
+ permit tcp host 10.10.60.10 10.10.80.0 0.0.0.255 eq 22
+ permit udp host 10.10.60.10 10.10.80.0 0.0.0.255 eq snmp
+ permit icmp host 10.10.60.10 10.10.80.0 0.0.0.255
+ permit udp 10.10.60.0 0.0.0.255 host 10.10.70.10 eq domain
+ permit tcp 10.10.60.0 0.0.0.255 host 10.10.70.10 eq domain
+ permit udp 10.10.60.0 0.0.0.255 host 10.10.70.10 eq 88
+ permit tcp 10.10.60.0 0.0.0.255 host 10.10.70.10 eq 88
+ permit udp 10.10.60.0 0.0.0.255 host 10.10.70.10 eq 464
+ permit tcp 10.10.60.0 0.0.0.255 host 10.10.70.10 eq 464
+ permit udp 10.10.60.0 0.0.0.255 host 10.10.70.10 eq 389
+ permit tcp 10.10.60.0 0.0.0.255 host 10.10.70.10 eq 389
+ permit tcp 10.10.60.0 0.0.0.255 host 10.10.70.10 eq 636
+ permit tcp 10.10.60.0 0.0.0.255 host 10.10.70.10 eq 3268
+ permit tcp 10.10.60.0 0.0.0.255 host 10.10.70.10 eq 3269
+ permit tcp 10.10.60.0 0.0.0.255 host 10.10.70.10 eq 445
+ permit tcp 10.10.60.0 0.0.0.255 host 10.10.70.10 eq 135
+ permit tcp 10.10.60.0 0.0.0.255 host 10.10.70.10 range 49152 65535
+ permit udp 10.10.60.0 0.0.0.255 host 10.10.70.10 eq ntp
+ permit icmp 10.10.60.0 0.0.0.255 host 10.10.70.10
+ permit icmp 10.10.60.0 0.0.0.255 10.10.10.0 0.0.0.255 echo
+ permit tcp 10.10.60.0 0.0.0.255 10.10.10.0 0.0.0.255 eq 3389
+ permit icmp 10.10.60.0 0.0.0.255 10.10.20.0 0.0.0.255 echo
+ permit tcp 10.10.60.0 0.0.0.255 10.10.20.0 0.0.0.255 eq 3389
+ permit icmp 10.10.60.0 0.0.0.255 10.10.30.0 0.0.0.255 echo
+ permit tcp 10.10.60.0 0.0.0.255 10.10.30.0 0.0.0.255 eq 3389
+ permit icmp 10.10.60.0 0.0.0.255 10.10.40.0 0.0.0.255 echo
+ permit tcp 10.10.60.0 0.0.0.255 10.10.40.0 0.0.0.255 eq 3389
+ permit icmp 10.10.60.0 0.0.0.255 10.10.50.0 0.0.0.255 echo
+ permit tcp 10.10.60.0 0.0.0.255 10.10.50.0 0.0.0.255 eq 3389
+ deny   ip 10.10.60.0 0.0.0.255 10.10.0.0 0.0.255.255
+ deny   ip 10.10.60.0 0.0.0.255 10.255.0.0 0.0.0.255
+ permit icmp host 10.10.60.10 10.20.10.0 0.0.0.255 echo
+ permit icmp host 10.10.60.10 10.20.80.0 0.0.0.255 echo
+ permit tcp host 10.10.60.10 10.20.10.0 0.0.0.255 eq 22
+ permit tcp host 10.10.60.10 10.20.80.0 0.0.0.255 eq 22
+ permit udp host 10.10.60.10 10.20.10.0 0.0.0.255 eq snmp
+ permit udp host 10.10.60.10 10.20.80.0 0.0.0.255 eq snmp
+ deny   ip 10.10.60.0 0.0.0.255 10.20.0.0 0.0.255.255
+ permit ip 10.10.60.0 0.0.0.255 any
+ deny   ip any any log
+ip access-list extended VLAN70-IN
+ permit udp any host 224.0.0.102 eq 1985
+ permit icmp 10.10.70.0 0.0.0.255 10.10.70.0 0.0.0.255
+ permit udp host 10.10.70.10 eq bootps 10.10.10.0 0.0.0.3 eq bootps
+ permit udp host 10.10.70.10 eq bootps 10.10.20.0 0.0.0.3 eq bootps
+ permit udp host 10.10.70.10 eq bootps 10.10.30.0 0.0.0.3 eq bootps
+ permit udp host 10.10.70.10 eq bootps 10.10.40.0 0.0.0.3 eq bootps
+ permit udp host 10.10.70.10 eq bootps 10.10.50.0 0.0.0.3 eq bootps
+ permit udp host 10.10.70.10 eq bootps 10.10.60.0 0.0.0.3 eq bootps
+ permit tcp host 10.10.70.10 10.10.0.0 0.0.63.255 established
+ permit udp host 10.10.70.10 eq domain 10.10.0.0 0.0.63.255
+ permit udp host 10.10.70.10 eq 88 10.10.0.0 0.0.63.255
+ permit udp host 10.10.70.10 eq 464 10.10.0.0 0.0.63.255
+ permit udp host 10.10.70.10 eq 389 10.10.0.0 0.0.63.255
+ permit udp host 10.10.70.10 eq ntp 10.10.0.0 0.0.63.255
+ permit icmp host 10.10.70.10 10.10.0.0 0.0.63.255 echo-reply
+ permit icmp host 10.10.70.10 10.10.0.0 0.0.63.255 unreachable
+ permit udp host 10.10.70.10 host 1.1.1.1 eq domain
+ permit tcp host 10.10.70.10 host 1.1.1.1 eq domain
+ permit udp host 10.10.70.10 host 8.8.8.8 eq domain
+ permit tcp host 10.10.70.10 host 8.8.8.8 eq domain
+ permit udp host 10.10.70.10 host 10.255.0.10 eq ntp
+ permit tcp host 10.10.70.10 10.20.0.0 0.0.255.255 established
+ permit udp host 10.10.70.10 eq domain 10.20.0.0 0.0.255.255
+ permit udp host 10.10.70.10 eq 88 10.20.0.0 0.0.255.255
+ permit udp host 10.10.70.10 eq 464 10.20.0.0 0.0.255.255
+ permit udp host 10.10.70.10 eq 389 10.20.0.0 0.0.255.255
+ permit udp host 10.10.70.10 eq ntp 10.20.0.0 0.0.255.255
+ permit icmp host 10.10.70.10 10.20.0.0 0.0.255.255 echo-reply
+ permit icmp host 10.10.70.10 10.20.0.0 0.0.255.255 unreachable
+ deny   ip any any log
+ip access-list extended VLAN80-IN
+ permit udp any host 224.0.0.102 eq 1985
+ permit icmp 10.10.80.0 0.0.0.255 10.10.80.0 0.0.0.255
+ permit udp 10.10.80.0 0.0.0.255 host 10.10.80.2 eq ntp
+ permit udp 10.10.80.0 0.0.0.255 host 10.10.80.3 eq ntp
+ permit tcp 10.10.80.0 0.0.0.255 eq 22 host 10.10.60.10 established
+ permit udp 10.10.80.0 0.0.0.255 eq snmp host 10.10.60.10
+ permit icmp 10.10.80.0 0.0.0.255 host 10.10.60.10 echo-reply
+ deny   ip 10.10.80.0 0.0.0.255 10.10.0.0 0.0.255.255
+ deny   ip 10.10.80.0 0.0.0.255 10.255.0.0 0.0.0.255
+ deny   ip 10.10.80.0 0.0.0.255 10.20.0.0 0.0.255.255
+ permit icmp host 10.10.60.10 host 10.10.80.2 echo
+ permit icmp host 10.10.60.10 host 10.10.80.3 echo
+ permit tcp host 10.10.60.10 host 10.10.80.2 eq 22
+ permit tcp host 10.10.60.10 host 10.10.80.3 eq 22
+ permit udp host 10.10.60.10 host 10.10.80.2 eq snmp
+ permit udp host 10.10.60.10 host 10.10.80.3 eq snmp
+ deny   ip any any log
+!
+ipv6 route ::/0 FD10:10:10:FF::10
+!
+!
+!
+snmp-server group MON-RO v3 priv read MGMT-VIEW access ipv6 SNMP-MGR6 SNMP-MGR
+snmp-server view MGMT-VIEW iso included
+!
+ipv6 access-list MGMT-VTY-IN6
+ permit ipv6 host FD10:10:10:60::10 any
+ permit ipv6 host FD10:10:10:80::2 any
+ permit ipv6 host FD10:10:10:80::3 any
+ deny ipv6 any any log
+!
+ipv6 access-list SNMP-MGR6
+ permit ipv6 host FD10:10:10:60::10 any
+!
+ipv6 access-list VLAN10-IN6
+ remark ND, RS, MLD, DAD: link-local and unspecified sources, own prefix to link-scope multicast
+ permit icmp FE80::/10 any
+ permit icmp host :: any
+ permit icmp FD10:10:10:10::/64 FF02::/16
+ remark HSRP IPv6 hellos from the peer core
+ permit udp any host FF02::66 eq 2029
+ remark ICMPv6 to the VLAN 10 gateway addresses only
+ permit icmp FD10:10:10:10::/64 FD10:10:10:10::/64
+ remark DC01 services (same list as IPv4)
+ permit udp FD10:10:10:10::/64 host FD10:10:10:70::10 eq domain
+ permit tcp FD10:10:10:10::/64 host FD10:10:10:70::10 eq domain
+ permit udp FD10:10:10:10::/64 host FD10:10:10:70::10 eq 88
+ permit tcp FD10:10:10:10::/64 host FD10:10:10:70::10 eq 88
+ permit udp FD10:10:10:10::/64 host FD10:10:10:70::10 eq 464
+ permit tcp FD10:10:10:10::/64 host FD10:10:10:70::10 eq 464
+ permit udp FD10:10:10:10::/64 host FD10:10:10:70::10 eq 389
+ permit tcp FD10:10:10:10::/64 host FD10:10:10:70::10 eq 389
+ permit tcp FD10:10:10:10::/64 host FD10:10:10:70::10 eq 636
+ permit tcp FD10:10:10:10::/64 host FD10:10:10:70::10 eq 3268
+ permit tcp FD10:10:10:10::/64 host FD10:10:10:70::10 eq 3269
+ permit tcp FD10:10:10:10::/64 host FD10:10:10:70::10 eq 445
+ permit tcp FD10:10:10:10::/64 host FD10:10:10:70::10 eq 135
+ permit tcp FD10:10:10:10::/64 host FD10:10:10:70::10 range 49152 65535
+ permit udp FD10:10:10:10::/64 host FD10:10:10:70::10 eq ntp
+ permit icmp FD10:10:10:10::/64 host FD10:10:10:70::10
+ remark Replies to VLAN 60
+ permit icmp FD10:10:10:10::/64 FD10:10:10:60::/64 echo-reply
+ permit tcp FD10:10:10:10::/64 eq 3389 FD10:10:10:60::/64 established
+ remark All other internal ULA space and the branch are denied
+ deny ipv6 FD10:10:10:10::/64 FD10:10:10::/48
+ deny ipv6 FD10:10:10:10::/64 FD10:20:10::/48
+ remark Internet via the FortiGate, source must be the VLAN 10 prefix (anti-spoof)
+ permit ipv6 FD10:10:10:10::/64 any
+ deny ipv6 any any log
+!
+ipv6 access-list VLAN20-IN6
+ permit icmp FE80::/10 any
+ permit icmp host :: any
+ permit icmp FD10:10:10:20::/64 FF02::/16
+ permit udp any host FF02::66 eq 2029
+ permit icmp FD10:10:10:20::/64 FD10:10:10:20::/64
+ permit udp FD10:10:10:20::/64 host FD10:10:10:70::10 eq domain
+ permit tcp FD10:10:10:20::/64 host FD10:10:10:70::10 eq domain
+ permit udp FD10:10:10:20::/64 host FD10:10:10:70::10 eq 88
+ permit tcp FD10:10:10:20::/64 host FD10:10:10:70::10 eq 88
+ permit udp FD10:10:10:20::/64 host FD10:10:10:70::10 eq 464
+ permit tcp FD10:10:10:20::/64 host FD10:10:10:70::10 eq 464
+ permit udp FD10:10:10:20::/64 host FD10:10:10:70::10 eq 389
+ permit tcp FD10:10:10:20::/64 host FD10:10:10:70::10 eq 389
+ permit tcp FD10:10:10:20::/64 host FD10:10:10:70::10 eq 636
+ permit tcp FD10:10:10:20::/64 host FD10:10:10:70::10 eq 3268
+ permit tcp FD10:10:10:20::/64 host FD10:10:10:70::10 eq 3269
+ permit tcp FD10:10:10:20::/64 host FD10:10:10:70::10 eq 445
+ permit tcp FD10:10:10:20::/64 host FD10:10:10:70::10 eq 135
+ permit tcp FD10:10:10:20::/64 host FD10:10:10:70::10 range 49152 65535
+ permit udp FD10:10:10:20::/64 host FD10:10:10:70::10 eq ntp
+ permit icmp FD10:10:10:20::/64 host FD10:10:10:70::10
+ permit icmp FD10:10:10:20::/64 FD10:10:10:60::/64 echo-reply
+ permit tcp FD10:10:10:20::/64 eq 3389 FD10:10:10:60::/64 established
+ deny ipv6 FD10:10:10:20::/64 FD10:10:10::/48
+ deny ipv6 FD10:10:10:20::/64 FD10:20:10::/48
+ permit ipv6 FD10:10:10:20::/64 any
+ deny ipv6 any any log
+!
+ipv6 access-list VLAN30-IN6
+ permit icmp FE80::/10 any
+ permit icmp host :: any
+ permit icmp FD10:10:10:30::/64 FF02::/16
+ permit udp any host FF02::66 eq 2029
+ permit icmp FD10:10:10:30::/64 FD10:10:10:30::/64
+ permit udp FD10:10:10:30::/64 host FD10:10:10:70::10 eq domain
+ permit tcp FD10:10:10:30::/64 host FD10:10:10:70::10 eq domain
+ permit udp FD10:10:10:30::/64 host FD10:10:10:70::10 eq 88
+ permit tcp FD10:10:10:30::/64 host FD10:10:10:70::10 eq 88
+ permit udp FD10:10:10:30::/64 host FD10:10:10:70::10 eq 464
+ permit tcp FD10:10:10:30::/64 host FD10:10:10:70::10 eq 464
+ permit udp FD10:10:10:30::/64 host FD10:10:10:70::10 eq 389
+ permit tcp FD10:10:10:30::/64 host FD10:10:10:70::10 eq 389
+ permit tcp FD10:10:10:30::/64 host FD10:10:10:70::10 eq 636
+ permit tcp FD10:10:10:30::/64 host FD10:10:10:70::10 eq 3268
+ permit tcp FD10:10:10:30::/64 host FD10:10:10:70::10 eq 3269
+ permit tcp FD10:10:10:30::/64 host FD10:10:10:70::10 eq 445
+ permit tcp FD10:10:10:30::/64 host FD10:10:10:70::10 eq 135
+ permit tcp FD10:10:10:30::/64 host FD10:10:10:70::10 range 49152 65535
+ permit udp FD10:10:10:30::/64 host FD10:10:10:70::10 eq ntp
+ permit icmp FD10:10:10:30::/64 host FD10:10:10:70::10
+ permit icmp FD10:10:10:30::/64 FD10:10:10:60::/64 echo-reply
+ permit tcp FD10:10:10:30::/64 eq 3389 FD10:10:10:60::/64 established
+ deny ipv6 FD10:10:10:30::/64 FD10:10:10::/48
+ deny ipv6 FD10:10:10:30::/64 FD10:20:10::/48
+ permit ipv6 FD10:10:10:30::/64 any
+ deny ipv6 any any log
+!
+ipv6 access-list VLAN40-IN6
+ permit icmp FE80::/10 any
+ permit icmp host :: any
+ permit icmp FD10:10:10:40::/64 FF02::/16
+ permit udp any host FF02::66 eq 2029
+ permit icmp FD10:10:10:40::/64 FD10:10:10:40::/64
+ permit udp FD10:10:10:40::/64 host FD10:10:10:70::10 eq domain
+ permit tcp FD10:10:10:40::/64 host FD10:10:10:70::10 eq domain
+ permit udp FD10:10:10:40::/64 host FD10:10:10:70::10 eq 88
+ permit tcp FD10:10:10:40::/64 host FD10:10:10:70::10 eq 88
+ permit udp FD10:10:10:40::/64 host FD10:10:10:70::10 eq 464
+ permit tcp FD10:10:10:40::/64 host FD10:10:10:70::10 eq 464
+ permit udp FD10:10:10:40::/64 host FD10:10:10:70::10 eq 389
+ permit tcp FD10:10:10:40::/64 host FD10:10:10:70::10 eq 389
+ permit tcp FD10:10:10:40::/64 host FD10:10:10:70::10 eq 636
+ permit tcp FD10:10:10:40::/64 host FD10:10:10:70::10 eq 3268
+ permit tcp FD10:10:10:40::/64 host FD10:10:10:70::10 eq 3269
+ permit tcp FD10:10:10:40::/64 host FD10:10:10:70::10 eq 445
+ permit tcp FD10:10:10:40::/64 host FD10:10:10:70::10 eq 135
+ permit tcp FD10:10:10:40::/64 host FD10:10:10:70::10 range 49152 65535
+ permit udp FD10:10:10:40::/64 host FD10:10:10:70::10 eq ntp
+ permit icmp FD10:10:10:40::/64 host FD10:10:10:70::10
+ permit icmp FD10:10:10:40::/64 FD10:10:10:60::/64 echo-reply
+ permit tcp FD10:10:10:40::/64 eq 3389 FD10:10:10:60::/64 established
+ deny ipv6 FD10:10:10:40::/64 FD10:10:10::/48
+ deny ipv6 FD10:10:10:40::/64 FD10:20:10::/48
+ permit ipv6 FD10:10:10:40::/64 any
+ deny ipv6 any any log
+!
+ipv6 access-list VLAN50-IN6
+ permit icmp FE80::/10 any
+ permit icmp host :: any
+ permit icmp FD10:10:10:50::/64 FF02::/16
+ permit udp any host FF02::66 eq 2029
+ permit icmp FD10:10:10:50::/64 FD10:10:10:50::/64
+ permit udp FD10:10:10:50::/64 host FD10:10:10:70::10 eq domain
+ permit tcp FD10:10:10:50::/64 host FD10:10:10:70::10 eq domain
+ permit udp FD10:10:10:50::/64 host FD10:10:10:70::10 eq 88
+ permit tcp FD10:10:10:50::/64 host FD10:10:10:70::10 eq 88
+ permit udp FD10:10:10:50::/64 host FD10:10:10:70::10 eq 464
+ permit tcp FD10:10:10:50::/64 host FD10:10:10:70::10 eq 464
+ permit udp FD10:10:10:50::/64 host FD10:10:10:70::10 eq 389
+ permit tcp FD10:10:10:50::/64 host FD10:10:10:70::10 eq 389
+ permit tcp FD10:10:10:50::/64 host FD10:10:10:70::10 eq 636
+ permit tcp FD10:10:10:50::/64 host FD10:10:10:70::10 eq 3268
+ permit tcp FD10:10:10:50::/64 host FD10:10:10:70::10 eq 3269
+ permit tcp FD10:10:10:50::/64 host FD10:10:10:70::10 eq 445
+ permit tcp FD10:10:10:50::/64 host FD10:10:10:70::10 eq 135
+ permit tcp FD10:10:10:50::/64 host FD10:10:10:70::10 range 49152 65535
+ permit udp FD10:10:10:50::/64 host FD10:10:10:70::10 eq ntp
+ permit icmp FD10:10:10:50::/64 host FD10:10:10:70::10
+ permit icmp FD10:10:10:50::/64 FD10:10:10:60::/64 echo-reply
+ permit tcp FD10:10:10:50::/64 eq 3389 FD10:10:10:60::/64 established
+ deny ipv6 FD10:10:10:50::/64 FD10:10:10::/48
+ deny ipv6 FD10:10:10:50::/64 FD10:20:10::/48
+ permit ipv6 FD10:10:10:50::/64 any
+ deny ipv6 any any log
+!
+ipv6 access-list VLAN60-IN6
+ permit icmp FE80::/10 any
+ permit icmp host :: any
+ permit icmp FD10:10:10:60::/64 FF02::/16
+ permit udp any host FF02::66 eq 2029
+ permit icmp FD10:10:10:60::/64 FD10:10:10:60::/64
+ permit tcp host FD10:10:10:60::10 FD10:10:10:60::/64 eq 22
+ permit tcp host FD10:10:10:60::10 FD10:10:10:80::/64 eq 22
+ permit udp host FD10:10:10:60::10 FD10:10:10:80::/64 eq snmp
+ permit icmp host FD10:10:10:60::10 FD10:10:10:80::/64
+ permit udp FD10:10:10:60::/64 host FD10:10:10:70::10 eq domain
+ permit tcp FD10:10:10:60::/64 host FD10:10:10:70::10 eq domain
+ permit udp FD10:10:10:60::/64 host FD10:10:10:70::10 eq 88
+ permit tcp FD10:10:10:60::/64 host FD10:10:10:70::10 eq 88
+ permit udp FD10:10:10:60::/64 host FD10:10:10:70::10 eq 464
+ permit tcp FD10:10:10:60::/64 host FD10:10:10:70::10 eq 464
+ permit udp FD10:10:10:60::/64 host FD10:10:10:70::10 eq 389
+ permit tcp FD10:10:10:60::/64 host FD10:10:10:70::10 eq 389
+ permit tcp FD10:10:10:60::/64 host FD10:10:10:70::10 eq 636
+ permit tcp FD10:10:10:60::/64 host FD10:10:10:70::10 eq 3268
+ permit tcp FD10:10:10:60::/64 host FD10:10:10:70::10 eq 3269
+ permit tcp FD10:10:10:60::/64 host FD10:10:10:70::10 eq 445
+ permit tcp FD10:10:10:60::/64 host FD10:10:10:70::10 eq 135
+ permit tcp FD10:10:10:60::/64 host FD10:10:10:70::10 range 49152 65535
+ permit udp FD10:10:10:60::/64 host FD10:10:10:70::10 eq ntp
+ permit icmp FD10:10:10:60::/64 host FD10:10:10:70::10
+ permit icmp FD10:10:10:60::/64 FD10:10:10:10::/64 echo-request
+ permit tcp FD10:10:10:60::/64 FD10:10:10:10::/64 eq 3389
+ permit icmp FD10:10:10:60::/64 FD10:10:10:20::/64 echo-request
+ permit tcp FD10:10:10:60::/64 FD10:10:10:20::/64 eq 3389
+ permit icmp FD10:10:10:60::/64 FD10:10:10:30::/64 echo-request
+ permit tcp FD10:10:10:60::/64 FD10:10:10:30::/64 eq 3389
+ permit icmp FD10:10:10:60::/64 FD10:10:10:40::/64 echo-request
+ permit tcp FD10:10:10:60::/64 FD10:10:10:40::/64 eq 3389
+ permit icmp FD10:10:10:60::/64 FD10:10:10:50::/64 echo-request
+ permit tcp FD10:10:10:60::/64 FD10:10:10:50::/64 eq 3389
+ deny ipv6 FD10:10:10:60::/64 FD10:10:10::/48
+ permit icmp host FD10:10:10:60::10 FD10:20:10:10::/64 echo-request
+ permit icmp host FD10:10:10:60::10 FD10:20:10:80::/64 echo-request
+ permit tcp host FD10:10:10:60::10 FD10:20:10:10::/64 eq 22
+ permit tcp host FD10:10:10:60::10 FD10:20:10:80::/64 eq 22
+ permit udp host FD10:10:10:60::10 FD10:20:10:10::/64 eq snmp
+ permit udp host FD10:10:10:60::10 FD10:20:10:80::/64 eq snmp
+ deny ipv6 FD10:10:10:60::/64 FD10:20:10::/48
+ permit ipv6 FD10:10:10:60::/64 any
+ deny ipv6 any any log
+!
+ipv6 access-list VLAN70-IN6
+ permit icmp FE80::/10 any
+ permit icmp host :: any
+ permit icmp FD10:10:10:70::/64 FF02::/16
+ permit udp any host FF02::66 eq 2029
+ permit icmp FD10:10:10:70::/64 FD10:10:10:70::/64
+ permit tcp host FD10:10:10:70::10 FD10:10:10::/57 established
+ permit udp host FD10:10:10:70::10 eq domain FD10:10:10::/57
+ permit udp host FD10:10:10:70::10 eq 88 FD10:10:10::/57
+ permit udp host FD10:10:10:70::10 eq 464 FD10:10:10::/57
+ permit udp host FD10:10:10:70::10 eq 389 FD10:10:10::/57
+ permit udp host FD10:10:10:70::10 eq ntp FD10:10:10::/57
+ permit icmp host FD10:10:10:70::10 FD10:10:10::/57 echo-reply
+ permit icmp host FD10:10:10:70::10 FD10:10:10::/57 unreachable
+ permit icmp host FD10:10:10:70::10 FD10:10:10::/57 packet-too-big
+ permit udp host FD10:10:10:70::10 host FD10:10:10:FF::10 eq ntp
+ permit tcp host FD10:10:10:70::10 FD10:20:10::/48 established
+ permit udp host FD10:10:10:70::10 eq domain FD10:20:10::/48
+ permit udp host FD10:10:10:70::10 eq 88 FD10:20:10::/48
+ permit udp host FD10:10:10:70::10 eq 464 FD10:20:10::/48
+ permit udp host FD10:10:10:70::10 eq 389 FD10:20:10::/48
+ permit udp host FD10:10:10:70::10 eq ntp FD10:20:10::/48
+ permit icmp host FD10:10:10:70::10 FD10:20:10::/48 echo-reply
+ permit icmp host FD10:10:10:70::10 FD10:20:10::/48 unreachable
+ permit icmp host FD10:10:10:70::10 FD10:20:10::/48 packet-too-big
+ deny ipv6 any any log
+!
+ipv6 access-list VLAN80-IN6
+ permit icmp FE80::/10 any
+ permit icmp host :: any
+ permit icmp FD10:10:10:80::/64 FF02::/16
+ permit udp any host FF02::66 eq 2029
+ permit icmp FD10:10:10:80::/64 FD10:10:10:80::/64
+ permit tcp FD10:10:10:80::/64 eq 22 host FD10:10:10:60::10 established
+ permit udp FD10:10:10:80::/64 eq snmp host FD10:10:10:60::10
+ permit icmp FD10:10:10:80::/64 host FD10:10:10:60::10 echo-reply
+ deny ipv6 FD10:10:10:80::/64 FD10:10:10::/48
+ deny ipv6 FD10:10:10:80::/64 FD10:20:10::/48
+ permit icmp host FD10:10:10:60::10 host FD10:10:10:80::2 echo-request
+ permit icmp host FD10:10:10:60::10 host FD10:10:10:80::3 echo-request
+ permit tcp host FD10:10:10:60::10 host FD10:10:10:80::2 eq 22
+ permit tcp host FD10:10:10:60::10 host FD10:10:10:80::3 eq 22
+ permit udp host FD10:10:10:60::10 host FD10:10:10:80::2 eq snmp
+ permit udp host FD10:10:10:60::10 host FD10:10:10:80::3 eq snmp
+ deny ipv6 any any log
+!
+control-plane
+!
+banner login ^C
+AUTHORIZED ACCESS ONLY. Activity is monitored and logged.
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ access-class MGMT-VTY-IN in
+ ipv6 access-class MGMT-VTY-IN6 in
+ logging synchronous
+ login local
+ transport input ssh
+line vty 5 15
+ access-class MGMT-VTY-IN in
+ ipv6 access-class MGMT-VTY-IN6 in
+ logging synchronous
+ login local
+ transport input ssh
+!
+ntp source Vlan80
+ntp server 10.255.0.10
+!
+end

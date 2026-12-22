@@ -1,0 +1,181 @@
+# VPCS: sanitized from the device export (December 2026). Secrets replaced by <PLACEHOLDERS>.
+#
+HQ-PC-HR> show ip
+
+NAME        : HQ-PC-HR[1]
+IP/MASK     : 10.10.10.100/24
+GATEWAY     : 10.10.10.1
+DNS         : 10.10.70.10
+DHCP SERVER : 10.10.70.10
+DHCP LEASE  : 86331, 86400/43200/75600
+DOMAIN NAME : corp.example.test
+MAC         : 00:50:79:66:68:00
+LPORT       : 20356
+RHOST:PORT  : 127.0.0.1:20357
+MTU         : 1500
+
+HQ-PC-HR> show ipv6
+
+NAME              : HQ-PC-HR[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6800/64
+GLOBAL SCOPE      : fd10:10:10:10:2050:79ff:fe66:6800/64
+DNS               :
+ROUTER LINK-LAYER : 00:05:73:a0:03:f2
+MAC               : 00:50:79:66:68:00
+LPORT             : 20356
+RHOST:PORT        : 127.0.0.1:20357
+MTU:              : 1500
+
+HQ-PC-FIN> show ip
+
+NAME        : HQ-PC-FIN[1]
+IP/MASK     : 10.10.20.100/24
+GATEWAY     : 10.10.20.1
+DNS         : 10.10.70.10
+DHCP SERVER : 10.10.70.10
+DHCP LEASE  : 86301, 86400/43200/75600
+DOMAIN NAME : corp.example.test
+MAC         : 00:50:79:66:68:01
+LPORT       : 20430
+RHOST:PORT  : 127.0.0.1:20431
+MTU         : 1500
+
+HQ-PC-FIN> show ipv6
+
+NAME              : HQ-PC-FIN[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6801/64
+GLOBAL SCOPE      : fd10:10:10:20:2050:79ff:fe66:6801/64
+DNS               :
+ROUTER LINK-LAYER : 00:05:73:a0:03:fc
+MAC               : 00:50:79:66:68:01
+LPORT             : 20430
+RHOST:PORT        : 127.0.0.1:20431
+MTU:              : 1500
+
+
+HQ-PC-SAL> show ip
+
+NAME        : HQ-PC-SAL[1]
+IP/MASK     : 10.10.30.100/24
+GATEWAY     : 10.10.30.1
+DNS         : 10.10.70.10
+DHCP SERVER : 10.10.70.10
+DHCP LEASE  : 86311, 86400/43200/75600
+DOMAIN NAME : corp.example.test
+MAC         : 00:50:79:66:68:02
+LPORT       : 20426
+RHOST:PORT  : 127.0.0.1:20427
+MTU         : 1500
+
+HQ-PC-SAL> show ipv6
+
+NAME              : HQ-PC-SAL[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6802/64
+GLOBAL SCOPE      : fd10:10:10:30:2050:79ff:fe66:6802/64
+DNS               :
+ROUTER LINK-LAYER : 00:05:73:a0:04:06
+MAC               : 00:50:79:66:68:02
+LPORT             : 20426
+RHOST:PORT        : 127.0.0.1:20427
+MTU:              : 1500
+
+HQ-PC-ENG> show ip
+
+NAME        : HQ-PC-ENG[1]
+IP/MASK     : 10.10.40.100/24
+GATEWAY     : 10.10.40.1
+DNS         : 10.10.70.10
+DHCP SERVER : 10.10.70.10
+DHCP LEASE  : 86310, 86400/43200/75600
+DOMAIN NAME : corp.example.test
+MAC         : 00:50:79:66:68:03
+LPORT       : 20428
+RHOST:PORT  : 127.0.0.1:20429
+MTU         : 1500
+
+HQ-PC-ENG> show ipv6
+
+NAME              : HQ-PC-ENG[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6803/64
+GLOBAL SCOPE      : fd10:10:10:40:2050:79ff:fe66:6803/64
+DNS               :
+ROUTER LINK-LAYER : 00:05:73:a0:04:10
+MAC               : 00:50:79:66:68:03
+LPORT             : 20428
+RHOST:PORT        : 127.0.0.1:20429
+MTU:              : 1500
+
+HQ-PC-EXE> show ip
+
+NAME        : HQ-PC-EXE[1]
+IP/MASK     : 10.10.50.100/24
+GATEWAY     : 10.10.50.1
+DNS         : 10.10.70.10
+DHCP SERVER : 10.10.70.10
+DHCP LEASE  : 86319, 86400/43200/75600
+DOMAIN NAME : corp.example.test
+MAC         : 00:50:79:66:68:04
+LPORT       : 20432
+RHOST:PORT  : 127.0.0.1:20433
+MTU         : 1500
+
+HQ-PC-EXE> show ipv6
+
+NAME              : HQ-PC-EXE[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6804/64
+GLOBAL SCOPE      : fd10:10:10:50:2050:79ff:fe66:6804/64
+DNS               :
+ROUTER LINK-LAYER : 00:05:73:a0:04:1a
+MAC               : 00:50:79:66:68:04
+LPORT             : 20432
+RHOST:PORT        : 127.0.0.1:20433
+MTU:              : 1500
+
+BR-PC-USER> show ip
+
+NAME        : BR-PC-USER[1]
+IP/MASK     : 10.20.10.100/24
+GATEWAY     : 10.20.10.1
+DNS         : 10.10.70.10
+DHCP SERVER : 10.20.10.1
+DHCP LEASE  : 86259, 86400/43200/75600
+DOMAIN NAME : corp.example.test
+MAC         : 00:50:79:66:68:05
+LPORT       : 20318
+RHOST:PORT  : 127.0.0.1:20319
+MTU         : 1500
+
+BR-PC-USER> show ipv6
+
+NAME              : BR-PC-USER[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6805/64
+GLOBAL SCOPE      : fd10:20:10:10:2050:79ff:fe66:6805/64
+DNS               :
+ROUTER LINK-LAYER : 0c:59:9f:2e:80:6e
+MAC               : 00:50:79:66:68:05
+LPORT             : 20318
+RHOST:PORT        : 127.0.0.1:20319
+MTU:              : 1500
+
+BR-PC-ADM> show ip
+
+NAME        : BR-PC-ADM[1]
+IP/MASK     : 10.20.80.10/24
+GATEWAY     : 10.20.80.1
+DNS         :
+MAC         : 00:50:79:66:68:06
+LPORT       : 20424
+RHOST:PORT  : 127.0.0.1:20425
+MTU         : 1500
+
+BR-PC-ADM> show ipv6
+
+NAME              : BR-PC-ADM[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6806/64
+GLOBAL SCOPE      : fd10:20:10:80::10/64
+DNS               :
+ROUTER LINK-LAYER : 0c:59:9f:2e:80:b4
+MAC               : 00:50:79:66:68:06
+LPORT             : 20424
+RHOST:PORT        : 127.0.0.1:20425
+MTU:              : 1500

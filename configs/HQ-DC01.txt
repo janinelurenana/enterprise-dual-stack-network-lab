@@ -1,0 +1,556 @@
+# HQ-DC01: sanitized from the device export (December 2026). Secrets replaced by <PLACEHOLDERS>.
+# Targeted command outputs, not a full configuration.
+#
+PS C:\Users\Administrator> Get-DhcpServerv4Scope | Format-List
+
+
+ScopeId          : 10.10.10.0
+Name             : VLAN10-HR
+Description      :
+SuperscopeName   :
+SubnetMask       : 255.255.255.0
+StartRange       : 10.10.10.100
+EndRange         : 10.10.10.200
+LeaseDuration    : 1.00:00:00
+NapProfile       :
+NapEnable        : False
+Delay(ms)        : 0
+State            : Active
+Type             : Dhcp
+MaxBootpClients  : 4294967295
+ActivatePolicies : True
+
+ScopeId          : 10.10.20.0
+Name             : VLAN20-FINANCE
+Description      :
+SuperscopeName   :
+SubnetMask       : 255.255.255.0
+StartRange       : 10.10.20.100
+EndRange         : 10.10.20.200
+LeaseDuration    : 1.00:00:00
+NapProfile       :
+NapEnable        : False
+Delay(ms)        : 0
+State            : Active
+Type             : Dhcp
+MaxBootpClients  : 4294967295
+ActivatePolicies : True
+
+ScopeId          : 10.10.30.0
+Name             : VLAN30-SALES
+Description      :
+SuperscopeName   :
+SubnetMask       : 255.255.255.0
+StartRange       : 10.10.30.100
+EndRange         : 10.10.30.200
+LeaseDuration    : 1.00:00:00
+NapProfile       :
+NapEnable        : False
+Delay(ms)        : 0
+State            : Active
+Type             : Dhcp
+MaxBootpClients  : 4294967295
+ActivatePolicies : True
+
+ScopeId          : 10.10.40.0
+Name             : VLAN40-ENGINEERING
+Description      :
+SuperscopeName   :
+SubnetMask       : 255.255.255.0
+StartRange       : 10.10.40.100
+EndRange         : 10.10.40.200
+LeaseDuration    : 1.00:00:00
+NapProfile       :
+NapEnable        : False
+Delay(ms)        : 0
+State            : Active
+Type             : Dhcp
+MaxBootpClients  : 4294967295
+ActivatePolicies : True
+
+ScopeId          : 10.10.50.0
+Name             : VLAN50-EXECUTIVE
+Description      :
+SuperscopeName   :
+SubnetMask       : 255.255.255.0
+StartRange       : 10.10.50.100
+EndRange         : 10.10.50.200
+LeaseDuration    : 1.00:00:00
+NapProfile       :
+NapEnable        : False
+Delay(ms)        : 0
+State            : Active
+Type             : Dhcp
+MaxBootpClients  : 4294967295
+ActivatePolicies : True
+
+ScopeId          : 10.10.60.0
+Name             : VLAN60-IT-ADMIN
+Description      :
+SuperscopeName   :
+SubnetMask       : 255.255.255.0
+StartRange       : 10.10.60.100
+EndRange         : 10.10.60.200
+LeaseDuration    : 1.00:00:00
+NapProfile       :
+NapEnable        : False
+Delay(ms)        : 0
+State            : Active
+Type             : Dhcp
+MaxBootpClients  : 4294967295
+ActivatePolicies : True
+
+
+
+PS C:\Users\Administrator> Get-DhcpServerv4OptionValue | Format-List
+
+
+OptionId    : 15
+Name        : DNS Domain Name
+Type        : String
+Value       : {corp.example.test}
+VendorClass :
+UserClass   :
+PolicyName  :
+
+OptionId    : 6
+Name        : DNS Servers
+Type        : IPv4Address
+Value       : {10.10.70.10}
+VendorClass :
+UserClass   :
+PolicyName  :
+
+PS C:\Users\Administrator> Get-ADOrganizationalUnit -Filter * | Select DistinguishedName
+
+DistinguishedName
+-----------------
+OU=Domain Controllers,DC=corp,DC=example,DC=test
+OU=Corp,DC=corp,DC=example,DC=test
+OU=Users,OU=Corp,DC=corp,DC=example,DC=test
+OU=Groups,OU=Corp,DC=corp,DC=example,DC=test
+OU=Computers,OU=Corp,DC=corp,DC=example,DC=test
+OU=Admin,OU=Corp,DC=corp,DC=example,DC=test
+OU=Workstations,OU=Computers,OU=Corp,DC=corp,DC=example,DC=test
+OU=HR,OU=Users,OU=Corp,DC=corp,DC=example,DC=test
+OU=FINANCE,OU=Users,OU=Corp,DC=corp,DC=example,DC=test
+OU=SALES,OU=Users,OU=Corp,DC=corp,DC=example,DC=test
+OU=ENGINEERING,OU=Users,OU=Corp,DC=corp,DC=example,DC=test
+OU=EXECUTIVE,OU=Users,OU=Corp,DC=corp,DC=example,DC=test
+OU=IT-ADMIN,OU=Users,OU=Corp,DC=corp,DC=example,DC=test
+
+
+PS C:\Users\Administrator> Get-ADGroup -Filter * -SearchBase "OU=Corp,DC=corp,DC=example,DC=test" | Select Name,GroupScope
+
+Name                     GroupScope
+----                     ----------
+GG-HR                        Global
+GG-FINANCE                   Global
+GG-SALES                     Global
+GG-ENGINEERING               Global
+GG-EXECUTIVE                 Global
+GG-IT-ADMIN                  Global
+DL-Share-HR-RW          DomainLocal
+DL-Share-HR-RO          DomainLocal
+DL-Share-FINANCE-RW     DomainLocal
+DL-Share-FINANCE-RO     DomainLocal
+DL-Share-SALES-RW       DomainLocal
+DL-Share-SALES-RO       DomainLocal
+DL-Share-ENGINEERING-RW DomainLocal
+DL-Share-ENGINEERING-RO DomainLocal
+DL-Share-EXECUTIVE-RW   DomainLocal
+DL-Share-EXECUTIVE-RO   DomainLocal
+DL-Share-IT-ADMIN-RW    DomainLocal
+DL-Share-IT-ADMIN-RO    DomainLocal
+
+PS C:\Users\Administrator> Get-SmbShare | Where-Object Path -like 'C:\Shares\*' | Format-List Name,Path
+
+
+Name : ENGINEERING
+Path : C:\Shares\ENGINEERING
+
+Name : EXECUTIVE
+Path : C:\Shares\EXECUTIVE
+
+Name : FINANCE
+Path : C:\Shares\FINANCE
+
+Name : HR
+Path : C:\Shares\HR
+
+Name : IT-ADMIN
+Path : C:\Shares\IT-ADMIN
+
+Name : SALES
+Path : C:\Shares\SALES
+
+
+
+PS C:\Users\Administrator> Get-SmbShare | icacls C:\Shares\*
+C:\Shares\ENGINEERING CORP\DL-Share-ENGINEERING-RO:(OI)(CI)(RX)
+                      CORP\DL-Share-ENGINEERING-RW:(OI)(CI)(M)
+                      BUILTIN\Administrators:(OI)(CI)(F)
+                      NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+
+C:\Shares\EXECUTIVE CORP\DL-Share-EXECUTIVE-RO:(OI)(CI)(RX)
+                    CORP\DL-Share-EXECUTIVE-RW:(OI)(CI)(M)
+                    BUILTIN\Administrators:(OI)(CI)(F)
+                    NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+
+C:\Shares\FINANCE CORP\DL-Share-FINANCE-RO:(OI)(CI)(RX)
+                  CORP\DL-Share-FINANCE-RW:(OI)(CI)(M)
+                  BUILTIN\Administrators:(OI)(CI)(F)
+                  NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+
+C:\Shares\HR CORP\DL-Share-HR-RO:(OI)(CI)(RX)
+             CORP\DL-Share-HR-RW:(OI)(CI)(M)
+             BUILTIN\Administrators:(OI)(CI)(F)
+             NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+
+C:\Shares\IT-ADMIN CORP\DL-Share-IT-ADMIN-RO:(OI)(CI)(RX)
+                   CORP\DL-Share-IT-ADMIN-RW:(OI)(CI)(M)
+                   BUILTIN\Administrators:(OI)(CI)(F)
+                   NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+
+C:\Shares\SALES CORP\DL-Share-SALES-RO:(OI)(CI)(RX)
+                CORP\DL-Share-SALES-RW:(OI)(CI)(M)
+                BUILTIN\Administrators:(OI)(CI)(F)
+                NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+
+Successfully processed 6 files; Failed processing 0 files
+
+PS C:\Users\Administrator> Get-GPO -All | Format-List *
+
+
+Id               : 1aea6cc7-0639-451a-af9c-229b95b4bcc8
+DisplayName      : WS-Baseline
+Path             : cn={1AEA6CC7-0639-451A-AF9C-229B95B4BCC8},cn=policies,cn=system,DC=corp,DC=example,DC=test
+Owner            : CORP\Domain Admins
+DomainName       : corp.example.test
+CreationTime     : 12/10/2026 7:31:35 PM
+ModificationTime : 12/10/2026 7:32:00 PM
+User             : Microsoft.GroupPolicy.UserConfiguration
+Computer         : Microsoft.GroupPolicy.ComputerConfiguration
+GpoStatus        : AllSettingsEnabled
+WmiFilter        :
+Description      : Workstation baseline: inactivity lock + logon banner
+
+Id               : 31b2f340-016d-11d2-945f-00c04fb984f9
+DisplayName      : Default Domain Policy
+Path             : cn={31B2F340-016D-11D2-945F-00C04FB984F9},cn=policies,cn=system,DC=corp,DC=example,DC=test
+Owner            : CORP\Domain Admins
+DomainName       : corp.example.test
+CreationTime     : 12/8/2026 5:05:29 AM
+ModificationTime : 12/19/2026 3:55:20 PM
+User             : Microsoft.GroupPolicy.UserConfiguration
+Computer         : Microsoft.GroupPolicy.ComputerConfiguration
+GpoStatus        : AllSettingsEnabled
+WmiFilter        :
+Description      :
+
+Id               : 6ac1786c-016f-11d2-945f-00c04fb984f9
+DisplayName      : Default Domain Controllers Policy
+Path             : cn={6AC1786C-016F-11D2-945F-00C04fB984F9},cn=policies,cn=system,DC=corp,DC=example,DC=test
+Owner            : CORP\Domain Admins
+DomainName       : corp.example.test
+CreationTime     : 12/8/2026 5:05:29 AM
+ModificationTime : 12/8/2026 5:05:28 AM
+User             : Microsoft.GroupPolicy.UserConfiguration
+Computer         : Microsoft.GroupPolicy.ComputerConfiguration
+GpoStatus        : AllSettingsEnabled
+WmiFilter        :
+Description      :
+
+Id               : ef8f2027-f2d3-44f7-abc3-1af15967c12e
+DisplayName      : User-DriveMaps
+Path             : cn={EF8F2027-F2D3-44F7-ABC3-1AF15967C12E},cn=policies,cn=system,DC=corp,DC=example,DC=test
+Owner            : CORP\Domain Admins
+DomainName       : corp.example.test
+CreationTime     : 12/10/2026 7:43:39 PM
+ModificationTime : 12/19/2026 4:19:08 PM
+User             : Microsoft.GroupPolicy.UserConfiguration
+Computer         : Microsoft.GroupPolicy.ComputerConfiguration
+GpoStatus        : AllSettingsEnabled
+WmiFilter        :
+Description      :
+
+PS C:\Users\Administrator> Get-NetFirewallRule -DisplayName "LAB*" | Format-List *
+
+
+Name                          : {c97c4164-50ed-4300-8720-c1b8c7e4ed38}
+ID                            : {c97c4164-50ed-4300-8720-c1b8c7e4ed38}
+DisplayName                   : LAB Allow ICMPV4 Echo In
+Group                         :
+Enabled                       : True
+Profile                       : Any
+Platform                      : {}
+Direction                     : Inbound
+Action                        : Allow
+EdgeTraversalPolicy           : Block
+LSM                           : False
+PrimaryStatus                 : OK
+Status                        : The rule was parsed successfully from the store. (65536)
+EnforcementStatus             : NotApplicable
+PolicyStoreSourceType         : Local
+Caption                       :
+Description                   :
+ElementName                   : LAB Allow ICMPV4 Echo In
+InstanceID                    : {c97c4164-50ed-4300-8720-c1b8c7e4ed38}
+CommonName                    :
+PolicyKeywords                :
+PolicyDecisionStrategy        : 2
+PolicyRoles                   :
+ConditionListType             : 3
+CreationClassName             : MSFT|FW|FirewallRule|{c97c4164-50ed-4300-8720-c1b8c7e4ed38}
+ExecutionStrategy             : 2
+Mandatory                     :
+PolicyRuleName                :
+Priority                      :
+RuleUsage                     :
+SequencedActions              : 3
+SystemCreationClassName       :
+SystemName                    :
+DisplayGroup                  :
+LocalOnlyMapping              : False
+LooseSourceMapping            : False
+Owner                         :
+Platforms                     : {}
+PolicyAppId                   :
+PolicyStoreSource             : PersistentStore
+Profiles                      : 0
+RemoteDynamicKeywordAddresses : {}
+RuleGroup                     :
+StatusCode                    : 65536
+PSComputerName                :
+CimClass                      : root/standardcimv2:MSFT_NetFirewallRule
+CimInstanceProperties         : {Caption, Description, ElementName, InstanceID...}
+CimSystemProperties           : Microsoft.Management.Infrastructure.CimSystemProperties
+
+Name                          : {4cd4b760-bd6f-4695-b3ee-d047f1f3b2ee}
+ID                            : {4cd4b760-bd6f-4695-b3ee-d047f1f3b2ee}
+DisplayName                   : LAB Allow ICMPv6 Echo In
+Group                         :
+Enabled                       : True
+Profile                       : Any
+Platform                      : {}
+Direction                     : Inbound
+Action                        : Allow
+EdgeTraversalPolicy           : Block
+LSM                           : False
+PrimaryStatus                 : OK
+Status                        : The rule was parsed successfully from the store. (65536)
+EnforcementStatus             : NotApplicable
+PolicyStoreSourceType         : Local
+Caption                       :
+Description                   :
+ElementName                   : LAB Allow ICMPv6 Echo In
+InstanceID                    : {4cd4b760-bd6f-4695-b3ee-d047f1f3b2ee}
+CommonName                    :
+PolicyKeywords                :
+PolicyDecisionStrategy        : 2
+PolicyRoles                   :
+ConditionListType             : 3
+CreationClassName             : MSFT|FW|FirewallRule|{4cd4b760-bd6f-4695-b3ee-d047f1f3b2ee}
+ExecutionStrategy             : 2
+Mandatory                     :
+PolicyRuleName                :
+Priority                      :
+RuleUsage                     :
+SequencedActions              : 3
+SystemCreationClassName       :
+SystemName                    :
+DisplayGroup                  :
+LocalOnlyMapping              : False
+LooseSourceMapping            : False
+Owner                         :
+Platforms                     : {}
+PolicyAppId                   :
+PolicyStoreSource             : PersistentStore
+Profiles                      : 0
+RemoteDynamicKeywordAddresses : {}
+RuleGroup                     :
+StatusCode                    : 65536
+PSComputerName                :
+CimClass                      : root/standardcimv2:MSFT_NetFirewallRule
+CimInstanceProperties         : {Caption, Description, ElementName, InstanceID...}
+CimSystemProperties           : Microsoft.Management.Infrastructure.CimSystemProperties
+
+Name                          : {5d043cae-0b06-4179-ae46-c8c4462941e1}
+ID                            : {5d043cae-0b06-4179-ae46-c8c4462941e1}
+DisplayName                   : LAB Block MGMT80 TCP except SSH
+Group                         :
+Enabled                       : True
+Profile                       : Any
+Platform                      : {}
+Direction                     : Inbound
+Action                        : Block
+EdgeTraversalPolicy           : Block
+LSM                           : False
+PrimaryStatus                 : OK
+Status                        : The rule was parsed successfully from the store. (65536)
+EnforcementStatus             : NotApplicable
+PolicyStoreSourceType         : Local
+Caption                       :
+Description                   :
+ElementName                   : LAB Block MGMT80 TCP except SSH
+InstanceID                    : {5d043cae-0b06-4179-ae46-c8c4462941e1}
+CommonName                    :
+PolicyKeywords                :
+PolicyDecisionStrategy        : 2
+PolicyRoles                   :
+ConditionListType             : 3
+CreationClassName             : MSFT|FW|FirewallRule|{5d043cae-0b06-4179-ae46-c8c4462941e1}
+ExecutionStrategy             : 2
+Mandatory                     :
+PolicyRuleName                :
+Priority                      :
+RuleUsage                     :
+SequencedActions              : 3
+SystemCreationClassName       :
+SystemName                    :
+DisplayGroup                  :
+LocalOnlyMapping              : False
+LooseSourceMapping            : False
+Owner                         :
+Platforms                     : {}
+PolicyAppId                   :
+PolicyStoreSource             : PersistentStore
+Profiles                      : 0
+RemoteDynamicKeywordAddresses : {}
+RuleGroup                     :
+StatusCode                    : 65536
+PSComputerName                :
+CimClass                      : root/standardcimv2:MSFT_NetFirewallRule
+CimInstanceProperties         : {Caption, Description, ElementName, InstanceID...}
+CimSystemProperties           : Microsoft.Management.Infrastructure.CimSystemProperties
+
+Name                          : {91ccd94a-faa4-4b7d-9a4b-3532bd9db0f8}
+ID                            : {91ccd94a-faa4-4b7d-9a4b-3532bd9db0f8}
+DisplayName                   : LAB Block MGMT80 UDP
+Group                         :
+Enabled                       : True
+Profile                       : Any
+Platform                      : {}
+Direction                     : Inbound
+Action                        : Block
+EdgeTraversalPolicy           : Block
+LSM                           : False
+PrimaryStatus                 : OK
+Status                        : The rule was parsed successfully from the store. (65536)
+EnforcementStatus             : NotApplicable
+PolicyStoreSourceType         : Local
+Caption                       :
+Description                   :
+ElementName                   : LAB Block MGMT80 UDP
+InstanceID                    : {91ccd94a-faa4-4b7d-9a4b-3532bd9db0f8}
+CommonName                    :
+PolicyKeywords                :
+PolicyDecisionStrategy        : 2
+PolicyRoles                   :
+ConditionListType             : 3
+CreationClassName             : MSFT|FW|FirewallRule|{91ccd94a-faa4-4b7d-9a4b-3532bd9db0f8}
+ExecutionStrategy             : 2
+Mandatory                     :
+PolicyRuleName                :
+Priority                      :
+RuleUsage                     :
+SequencedActions              : 3
+SystemCreationClassName       :
+SystemName                    :
+DisplayGroup                  :
+LocalOnlyMapping              : False
+LooseSourceMapping            : False
+Owner                         :
+Platforms                     : {}
+PolicyAppId                   :
+PolicyStoreSource             : PersistentStore
+Profiles                      : 0
+RemoteDynamicKeywordAddresses : {}
+RuleGroup                     :
+StatusCode                    : 65536
+PSComputerName                :
+CimClass                      : root/standardcimv2:MSFT_NetFirewallRule
+CimInstanceProperties         : {Caption, Description, ElementName, InstanceID...}
+CimSystemProperties           : Microsoft.Management.Infrastructure.CimSystemProperties
+
+PS C:\Users\Administrator> Get-DnsServerForwarder
+
+
+UseRootHint        : False
+Timeout(s)         : 3
+EnableReordering   : True
+IPAddress          : {1.1.1.1, 8.8.8.8}
+ReorderedIPAddress : {1.1.1.1, 8.8.8.8}
+
+
+
+PS C:\Users\Administrator> Get-DnsServerZone
+
+ZoneName                            ZoneType        IsAutoCreated   IsDsIntegrated  IsReverseLookupZone  IsSigned
+--------                            --------        -------------   --------------  -------------------  --------
+_msdcs.corp.example.test            Primary         False           True            False                False
+0.in-addr.arpa                      Primary         True            False           True                 False
+127.in-addr.arpa                    Primary         True            False           True                 False
+255.in-addr.arpa                    Primary         True            False           True                 False
+corp.example.test                   Primary         False           True            False                False
+
+
+PS C:\Users\Administrator> w32tm /query /configuration
+[Configuration]
+
+EventLogFlags: 2 (Local)
+AnnounceFlags: 5 (Local)
+TimeJumpAuditOffset: 28800 (Local)
+MinPollInterval: 6 (Local)
+MaxPollInterval: 10 (Local)
+MaxNegPhaseCorrection: 172800 (Local)
+MaxPosPhaseCorrection: 172800 (Local)
+MaxAllowedPhaseOffset: 300 (Local)
+
+FrequencyCorrectRate: 4 (Local)
+PollAdjustFactor: 5 (Local)
+LargePhaseOffset: 50000000 (Local)
+SpikeWatchPeriod: 900 (Local)
+LocalClockDispersion: 10 (Local)
+HoldPeriod: 5 (Local)
+PhaseCorrectRate: 7 (Local)
+UpdateInterval: 100 (Local)
+
+
+[TimeProviders]
+
+NtpClient (Local)
+DllName: C:\Windows\system32\w32time.dll (Local)
+Enabled: 1 (Local)
+InputProvider: 1 (Local)
+AllowNonstandardModeCombinations: 1 (Local)
+ResolvePeerBackoffMinutes: 15 (Local)
+ResolvePeerBackoffMaxTimes: 7 (Local)
+CompatibilityFlags: 2147483648 (Local)
+EventLogFlags: 1 (Local)
+LargeSampleSkew: 3 (Local)
+SpecialPollInterval: 1024 (Local)
+Type: NTP (Local)
+NtpServer: 10.255.0.10 (Local)
+
+NtpServer (Local)
+DllName: C:\Windows\system32\w32time.dll (Local)
+Enabled: 1 (Local)
+InputProvider: 0 (Local)
+AllowNonstandardModeCombinations: 1 (Local)
+
+VMICTimeProvider (Local)
+DllName: C:\Windows\System32\vmictimeprovider.dll (Local)
+Enabled: 1 (Local)
+InputProvider: 1 (Local)
+
+# ===== Additional outputs, 2026-12-22 (summarised) =====
+# Firewall: ICMPv4 echo from 10.10.0.0/16, 10.255.0.0/24, 10.20.0.0/16; ICMPv6 from fd10:10:10::/48, fd10:20:10::/48
+#   MGMT80 (10.10.80.30, fd10:10:10:80::30): block TCP 1-21 and 23-65535, block all UDP
+# NTFS role groups: DL-Share-<DEPT>-RW = GG-<DEPT>; DL-Share-{FINANCE,SALES,ENGINEERING}-RO = GG-EXECUTIVE; HR, IT-ADMIN, EXECUTIVE RO empty
+# Share permissions (all six): Administrators Full, Authenticated Users Change
+# Default Domain Policy: min length 7, complexity on, history 24, max age 42 days, lockout 5 attempts / 15 min (set 2026-12-22); "Always wait for the network" enabled
+# WS-Baseline: inactivity 900 s, logon banner
+# User-DriveMaps targeting: H: GG-HR; F:, S:, E: department OR GG-EXECUTIVE; X: GG-EXECUTIVE; I: GG-IT-ADMIN (corrected 2026-12-22, user-confirmed)
+# NICs: Vlan70 10.10.70.10, gw 10.10.70.1, DNS ::1 and 127.0.0.1; MGMT80 10.10.80.30, no gateway
+# Time: peer 10.255.0.10 configured, source 10.255.0.10,0x8 verified 2026-12-22
