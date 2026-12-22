@@ -3,7 +3,7 @@
 ## 3. VLANs and Addressing
 
 | VLAN | Name | IPv4 | Gateway (HSRP VIP) | IPv6 | HSRP active |
-|||||||
+|----|--------|------|--------------------|------|-------------|
 | 10 | HR | 10.10.10.0/24 | .1 | fd10:10:10:10::/64 (::1) | CORE-01 |
 | 20 | FINANCE | 10.10.20.0/24 | .1 | fd10:10:10:20::/64 (::1) | CORE-02 |
 | 30 | SALES | 10.10.30.0/24 | .1 | fd10:10:10:30::/64 (::1) | CORE-01 |
@@ -21,7 +21,7 @@ Convention: CORE-01 SVI = `.2` / `::2`, CORE-02 SVI = `.3` / `::3`, VIP = `.1` /
 **Branch addressing (decision 70; configured and verified in Phase 9):**
 
 | VLAN | Name | IPv4 | Gateway | IPv6 |
-||||||
+|------|------|------|---------|------|
 | 110 | BR-USERS | 10.20.10.0/24 | .1 (BR-CORE-01 SVI) | fd10:20:10:10::/64 (::1, SLAAC) |
 | 180 | BR-MGMT | 10.20.80.0/24 | .1 (BR-CORE-01 SVI) | fd10:20:10:80::/64 (::1) |
 | 910 | BR-TRANSIT | 10.20.255.0/30 | BR-CORE-01 `.1`, BR-FGT-01 `port2` `.2` | fd10:20:10:ff::/64 |
@@ -36,7 +36,7 @@ Convention: CORE-01 SVI = `.2` / `::2`, CORE-02 SVI = `.3` / `::3`, VIP = `.1` /
 ## 4. Management and Host Reservations
 
 | Device | IPv4 | IPv6 | Notes |
-|||||
+|------|------|------|---------|
 | HQ-CORE-01 | 10.10.80.2 | fd10:10:10:80::2 | VLAN 80 SVI |
 | HQ-CORE-02 | 10.10.80.3 | fd10:10:10:80::3 | VLAN 80 SVI |
 | HQ-ACC-01 | 10.10.80.11 | fd10:10:10:80::11 | |
@@ -71,7 +71,7 @@ Never change an assignment without updating this table.
 **Core to access** (access `Gi0/0` to CORE-01, `Gi0/1` to CORE-02)
 
 | Device A | Int A | Device B | Int B |
-|||||
+|------|------|------|---------|
 | HQ-CORE-01 | Gi0/2 | HQ-ACC-01 | Gi0/0 |
 | HQ-CORE-01 | Gi0/3 | HQ-ACC-02 | Gi0/0 |
 | HQ-CORE-01 | Gi1/0 | HQ-ACC-03 | Gi0/0 |
@@ -84,7 +84,7 @@ Never change an assignment without updating this table.
 **Core to FortiGate**
 
 | Device A | Int A | Device B | Int B | Purpose |
-||||||
+|------|------|------|---------|-----|
 | HQ-CORE-01 | Gi1/2 | HQ-FGT-01 | port2 | Transit (access VLAN 900) |
 | HQ-CORE-02 | Gi1/2 | HQ-FGT-02 | port2 | Transit (access VLAN 900) |
 | HQ-CORE-01 | Gi1/3 | HQ-FGT-01 | port1 | HA mgmt (access VLAN 80) |
@@ -93,7 +93,7 @@ Never change an assignment without updating this table.
 **FortiGate HA and WAN**
 
 | Device A | Int A | Device B | Int B | Purpose |
-||||||
+|----------|------|------|------|---------|
 | HQ-FGT-01 | port4 | HQ-FGT-02 | port4 | HA heartbeat 1 |
 | HQ-FGT-01 | port5 | HQ-FGT-02 | port5 | HA heartbeat 2 |
 | HQ-FGT-01 | port6 | ISP-SW | Gi0/0 | WAN |
@@ -103,7 +103,7 @@ Never change an assignment without updating this table.
 **Endpoints**
 
 | Device A | Int A | Device B | Int B | VLAN |
-||||||
+|----------|------|------|------|---------|
 | HQ-ACC-01 | Gi0/2 | HQ-PC-HR (VPCS) | e0 | 10 |
 | HQ-ACC-01 | Gi0/3 | HQ-PC-FIN (VPCS) | e0 | 20 |
 | HQ-ACC-02 | Gi0/2 | HQ-PC-SAL (VPCS) | e0 | 30 |
