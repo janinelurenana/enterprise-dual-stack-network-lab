@@ -64,7 +64,7 @@ Never change an assignment without updating this table.
 **Core to core**
 
 | Device A | Int A | Device B | Int B | Purpose |
-||||||
+|------|------|------|---------|---|
 | HQ-CORE-01 | Gi0/0 | HQ-CORE-02 | Gi0/0 | Po1 member |
 | HQ-CORE-01 | Gi0/1 | HQ-CORE-02 | Gi0/1 | Po1 member |
 
