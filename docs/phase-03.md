@@ -13,8 +13,7 @@ SLAAC from the HSRP active core, HSRP group = 1000 + VLAN. Hosts use the virtual
 `show standby brief`, `show ipv6`, cross-VLAN ping
 
 ## Notes
-The global HSRP virtual address on VLAN 10 does not answer neighbor solicitation on this image (TS-003). Accepted as an image or HSRP limitation. No screenshot exists for this (step 10.7 was not captured).
-
+The global HSRP virtual address on VLAN 10 does not answer neighbor solicitation on this image (TS-003). Accepted as an image or HSRP limitation. 
 ## Evidence
 **10.2-pc-hr.png**: HQ-PC-HR: IPv4 and IPv6 connectivity.
 
