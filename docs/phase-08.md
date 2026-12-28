@@ -13,45 +13,45 @@ Active-passive cluster, heartbeats on port4 and port5, `port2` monitored, reserv
 `get system ha status`, `diagnose sys ha checksum cluster`, `show firewall policy`
 
 ## Notes
-HQ-FGT-02 `port1` had kept HTTPS; fixed (TS-028). HA member settings do not sync, so check each unit.
+HQ-FGT-02 `port1` had kept HTTPS; fixed (TS-027). HA member settings do not sync, so check each unit.
 
 ## Evidence
-**10.1-hq-fgt-ha-status.png**: HQ cluster: HA roles.
+HQ cluster: HA roles:
 
-![10.1-hq-fgt-ha-status.png](../screenshots/phase-10/10.1-hq-fgt-ha-status.png)
+![HQ cluster: HA roles](../screenshots/phase-10/10.1-hq-fgt-ha-status.png)
 
-**10.1-hq-fgt-ha-checksum.png**: HQ cluster: configuration in sync.
+HQ cluster: configuration in sync:
 
-![10.1-hq-fgt-ha-checksum.png](../screenshots/phase-10/10.1-hq-fgt-ha-checksum.png)
+![HQ cluster: configuration in sync](../screenshots/phase-10/10.1-hq-fgt-ha-checksum.png)
 
-**10.1-hq-fgt-routes.png**: HQ-FGT-01: routing table.
+HQ-FGT-01: routing table:
 
-![10.1-hq-fgt-routes.png](../screenshots/phase-10/10.1-hq-fgt-routes.png)
+![HQ-FGT-01: routing table](../screenshots/phase-10/10.1-hq-fgt-routes.png)
 
-**10.2-hq-fgt-session-nat.png**: HQ-FGT-01: client session with source NAT.
+HQ-FGT-01: client session with source NAT:
 
-![10.2-hq-fgt-session-nat.png](../screenshots/phase-10/10.2-hq-fgt-session-nat.png)
+![HQ-FGT-01: client session with source NAT](../screenshots/phase-10/10.2-hq-fgt-session-nat.png)
 
-**10.5-fgt-trusthost-denied.png**: FortiGate: login refused from a non-trusted host.
+FortiGate: login refused from a non-trusted host:
 
-![10.5-fgt-trusthost-denied.png](../screenshots/phase-10/10.5-fgt-trusthost-denied.png)
+![FortiGate: login refused from a non-trusted host](../screenshots/phase-10/10.5-fgt-trusthost-denied.png)
 
-**10.5-fgt-trusthost-config.png**: FortiGate: admin trusted hosts.
+FortiGate: admin trusted hosts:
 
-![10.5-fgt-trusthost-config.png](../screenshots/phase-10/10.5-fgt-trusthost-config.png)
+![FortiGate: admin trusted hosts](../screenshots/phase-10/10.5-fgt-trusthost-config.png)
 
-**10.6-6-ha-before.png**: HA state before the failover tests.
+HA state before the failover tests:
 
-![10.6-6-ha-before.png](../screenshots/phase-10/10.6-6-ha-before.png)
+![HA state before the failover tests](../screenshots/phase-10/10.6-6-ha-before.png)
 
-**10.6-6-ha-monitor-failover.png**: Ping during monitored-port failover.
+Ping during monitored-port failover:
 
-![10.6-6-ha-monitor-failover.png](../screenshots/phase-10/10.6-6-ha-monitor-failover.png)
+![Ping during monitored-port failover](../screenshots/phase-10/10.6-6-ha-monitor-failover.png)
 
-**10.6-6-ha-unit-failover.png**: Ping during unit failover.
+Ping during unit failover:
 
-![10.6-6-ha-unit-failover.png](../screenshots/phase-10/10.6-6-ha-unit-failover.png)
+![Ping during unit failover](../screenshots/phase-10/10.6-6-ha-unit-failover.png)
 
-**10.6-6-ha-restored.png**: HA state after restore.
+HA state after restore:
 
-![10.6-6-ha-restored.png](../screenshots/phase-10/10.6-6-ha-restored.png)
+![HA state after restore](../screenshots/phase-10/10.6-6-ha-restored.png)

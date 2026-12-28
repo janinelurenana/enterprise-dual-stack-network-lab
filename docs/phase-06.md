@@ -16,23 +16,26 @@ SSH v2 with a local account, VTY ACLs (jump host and cores), SNMPv3 authPriv res
 IOSvL2 15.2 offers only SHA-1 SSH key exchange (TS-005). No remote syslog target and no AAA server.
 
 ## Evidence
-**10.5-jump-ssh-core01.png**: HQ-PC-ADM: authorised SSH to HQ-CORE-01.
+HQ-PC-ADM: authorised SSH to HQ-CORE-01:
 
-![10.5-jump-ssh-core01.png](../screenshots/phase-10/10.5-jump-ssh-core01.png)
+![HQ-PC-ADM: authorised SSH to HQ-CORE-01](../screenshots/phase-10/10.5-jump-ssh-core01.png)
 
-**10.5-jump-snmp.png**: HQ-PC-ADM: SNMPv3 poll (credentials cropped).
+HQ-PC-ADM: SNMPv3 poll (credentials cropped):
 
-![10.5-jump-snmp.png](../screenshots/phase-10/10.5-jump-snmp.png)
+![HQ-PC-ADM: SNMPv3 poll (credentials cropped)](../screenshots/phase-10/10.5-jump-snmp.png)
 
-**10.5-ntp-hq.png**: HQ: NTP synchronised.
+HQ: NTP synchronised:
 
-![10.5-ntp-hq.png](../screenshots/phase-10/10.5-ntp-hq.png)
+![HQ: NTP synchronised](../screenshots/phase-10/10.5-ntp-hq.png)
 
+HQ-CORE-01: VTY permit counter for the jump host:
 
-**10.5-core01-vty-acl.png**: HQ-CORE-01: VTY permit counter for the jump host.
+![HQ-CORE-01: VTY permit counter for the jump host](../screenshots/phase-10/10.5-core01-vty-acl.png)
 
-![10.5-core01-vty-permit.png](../screenshots/phase-10/10.5-core01-vty-acl.png)
+HQ-ACC-01: unused ports shut down in VLAN 999:
 
-**10.5-acc01-unused-ports.png**: HQ-ACC-01: unused ports shut down in VLAN 999.
+![HQ-ACC-01: unused ports shut down in VLAN 999](../screenshots/phase-10/10.5-acc01-unused-ports.png)
 
-![10.5-acc01-unused-ports.png](../screenshots/phase-10/10.5-acc01-unused-ports.png)
+HQ-DC01: SSH to HQ-CORE-01 times out:
+
+![HQ-DC01: SSH to HQ-CORE-01 times out](../screenshots/phase-10/10.5-dc01-ssh-denied.png)

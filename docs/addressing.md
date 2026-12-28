@@ -1,6 +1,6 @@
 # Addressing and port maps
 
-## 3. VLANs and Addressing
+## VLANs
 
 | VLAN | Name | IPv4 | Gateway (HSRP VIP) | IPv6 | HSRP active |
 |----|--------|------|--------------------|------|-------------|
@@ -16,9 +16,9 @@
 
 Convention: CORE-01 SVI = `.2` / `::2`, CORE-02 SVI = `.3` / `::3`, VIP = `.1` / `::1`.
 
-**VLAN 999 BLACKHOLE** (added in Phase 6): parking VLAN for shut-down unused ports. No SVI, never on a trunk.
+**VLAN 999 BLACKHOLE**: parking VLAN for shut-down unused ports. No SVI, never on a trunk.
 
-**Branch addressing (decision 70; configured and verified in Phase 9):**
+## Branch addressing
 
 | VLAN | Name | IPv4 | Gateway | IPv6 |
 |------|------|------|---------|------|
@@ -26,14 +26,11 @@ Convention: CORE-01 SVI = `.2` / `::2`, CORE-02 SVI = `.3` / `::3`, VIP = `.1` /
 | 180 | BR-MGMT | 10.20.80.0/24 | .1 (BR-CORE-01 SVI) | fd10:20:10:80::/64 (::1) |
 | 910 | BR-TRANSIT | 10.20.255.0/30 | BR-CORE-01 `.1`, BR-FGT-01 `port2` `.2` | fd10:20:10:ff::/64 |
 
-**Reserved, not yet in use:**
-- Branch: `10.20.0.0/16`, `fd10:20:10::/48` (allocated in the table above)
-- VPN tunnel interfaces: `169.254.255.0/30`, `fd10:ff::/64`
-- WAN: NAT node subnet `192.168.122.0/24` (verified 2026-12-13). The HQ cluster `port6` holds `192.168.122.126/24` from DHCP (may change after a lease change; Phase 9 decides whether to pin it). The Phase 9 branch FortiGate also gets a WAN address from the same NAT node.
+## VPN and WAN
+- Tunnel interfaces: `169.254.255.0/30`, `fd10:ff::/64`
+- WAN: GNS3 NAT node subnet `192.168.122.0/24`. The HQ cluster uses static `192.168.122.126`; the branch uses DHCP.
 
-
-
-## 4. Management and Host Reservations
+## HQ management and hosts
 
 | Device | IPv4 | IPv6 | Notes |
 |------|------|------|---------|
@@ -43,23 +40,16 @@ Convention: CORE-01 SVI = `.2` / `::2`, CORE-02 SVI = `.3` / `::3`, VIP = `.1` /
 | HQ-ACC-02 | 10.10.80.12 | fd10:10:10:80::12 | |
 | HQ-ACC-03 | 10.10.80.13 | fd10:10:10:80::13 | |
 | HQ-ACC-04 | 10.10.80.14 | fd10:10:10:80::14 | |
-| HQ-FGT-01 (`port1`) | 10.10.80.21 | fd10:10:10:80::21 | Member mgmt IP, not cluster IP. Applied and verified in Phase 8 (SSH only, admin trusted host = jump host) |
-| HQ-FGT-02 (`port1`) | 10.10.80.22 | fd10:10:10:80::22 | Member mgmt IP, not cluster IP. Applied and verified in Phase 8 |
+| HQ-FGT-01 (`port1`) | 10.10.80.21 | fd10:10:10:80::21 | Member address, SSH from the jump host only |
+| HQ-FGT-02 (`port1`) | 10.10.80.22 | fd10:10:10:80::22 | Member address |
 | HQ-PC-ADM (jump host) | 10.10.60.10 | fd10:10:10:60::10 | Ubuntu Docker, VLAN 60 |
 | HQ-DC01 | 10.10.70.10 | fd10:10:10:70::10 | VLAN 70 |
 | HQ-PC-WIN01 | DHCP (VLAN 10, `.100`-`.200`) | SLAAC | Domain-join client, never static |
-| HQ-DC01 (NIC2 `MGMT80`) | 10.10.80.30 | fd10:10:10:80::30 | VLAN 80, verified (decision 48). No gateway, `/32` route to the jump host |
+| HQ-DC01 (NIC2 `MGMT80`) | 10.10.80.30 | fd10:10:10:80::30 | VLAN 80. No gateway, `/32` route to the jump host |
 | FGT cluster transit IP (`port2`) | 10.255.0.10 | fd10:10:10:ff::10 | Cores default-route to this. Also the NTP server for the cores and DC01 |
-| FGT cluster WAN (`port6`) | 192.168.122.126/24 (DHCP) | none | NAT node subnet, no IPv6 upstream |
+| FGT cluster WAN (`port6`) | 192.168.122.126/24 (static) | none | NAT node subnet, no IPv6 upstream |
 
-
-
-## 5. Port Map v1.4 (LOCKED)
-
-v1.3 (2026-12-10): ACC-04 `Gi0/3` assigned to HQ-PC-WIN01 (VLAN 10).
-v1.4 (2026-12-10): ACC-04 `Gi1/0` assigned to HQ-DC01 NIC2 `MGMT80` (VLAN 80, decision 48). No other change from v1.2.
-
-Never change an assignment without updating this table.
+## HQ port map
 
 **Core to core**
 
@@ -116,11 +106,7 @@ Never change an assignment without updating this table.
 
 **Unused / reserved:** cores `Gi2/0`-`Gi3/3`; access `Gi1/0`+ (except ACC-04 `Gi1/0`); FortiGate `port3`, `port7`-`port10`; ISP-SW needs no config (all ports VLAN 1).
 
-**Notes:** DC01 NIC1 is on HQ-ACC-04 `Gi0/2` and NIC2 on `Gi1/0`. DC01 NIC2 was on ISP-SW `Gi0/3` only for the OpenSSH install, so ISP-SW `Gi0/3` is free and is the planned attachment for the Phase 9 branch FortiGate. The FortiGate nodes were replaced on 2026-12-13 with fresh template nodes cabled identically (the old nodes, renamed `-OLD`, should be deleted). Branch cabling does not exist yet: port map v2.0 (kept separate from the locked v1.4) is issued after the branch switches exist and their `show interfaces status` has been reviewed.
-
-
-
-## Branch port map v2.0
+## Branch port map
 
 | Device A | Int A | Device B | Int B | Purpose |
 |---|---|---|---|---|

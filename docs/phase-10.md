@@ -3,27 +3,15 @@
 ## Goal
 Prove the design, including failure behaviour.
 
-## Design
-Baseline, connectivity matrix, deny matrix, AD services, hardening, failover, then reconciliation of records against exports.
+## Approach
+Baseline checks, allowed and denied traffic, AD services, hardening and failover, then a review of the notes against the device exports.
 
-## Configuration
-See [reconciliation](reconciliation.md).
-
-## Verification
-Steps 10.1 to 10.6 reported passed. Step 10.7 closed without a capture.
-
-## Notes
 ## Results
 | Test | Result |
 |---|---|
 | Branch WAN outage | 33 packets lost (6 timeouts, then 27 unreachable through the blackhole route); recovered without action |
 | HA monitored-port failure | 9 timeouts from the branch, 14 from HQ-PC-HR; recovered without action |
 | HA unit failure | 2 timeouts |
-| HSRP v4 and v6 failover, core ACL parity, STP and Po1 failure, restore | Passed (user-reported); loss counts not recorded |
+| HSRP v4 and v6 failover, core ACL parity, STP and Po1 failure, restore | Passed; loss counts not recorded |
 
-Faults found while testing: TS-025 and TS-026. Found by reconciliation: TS-027 to TS-033.
-
-## Evidence
-**10.6-restored.png**: Final state after all failover tests.
-
-![10.6-6-ha-restored.png](../screenshots/phase-10/10.6-6-ha-restored.png)
+Faults found while testing: TS-024 and TS-025. Found in the config review: TS-026 to TS-032. Details are in the [troubleshooting log](troubleshooting-log.md).

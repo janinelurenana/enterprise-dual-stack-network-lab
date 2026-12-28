@@ -15,65 +15,65 @@ One FortiGate, one L3 core, one access switch. Route-based IKEv2 with PSK, HQ as
 ## Notes
 **Lab limit:** the trial image offers DES only. Never use DES in production. VLAN 910 has no ACL. The branch depends on HQ for AD and DNS.
 
-**Accepted:** the branch phase 1 uses `peertype any` because `peertype one` returned a parse error (TS-027). HQ still checks the branch ID.
+**Accepted:** the branch phase 1 uses `peertype any` because `peertype one` returned a parse error (TS-026). HQ still checks the branch ID.
 
 ## Evidence
-**10.1-br-core01-routes.png**: BR-CORE-01: routing table.
+BR-CORE-01: routing table:
 
-![10.1-br-core01-routes.png](../screenshots/phase-10/10.1-br-core01-routes.png)
+![BR-CORE-01: routing table](../screenshots/phase-10/10.1-br-core01-routes.png)
 
-**10.1-br-core01-acl-vlan110.png**: BR-CORE-01: user VLAN ACL.
+BR-CORE-01: user VLAN ACL:
 
-![10.1-br-core01-acl-vlan110.png](../screenshots/phase-10/10.1-br-core01-acl-vlan110.png)
+![BR-CORE-01: user VLAN ACL](../screenshots/phase-10/10.1-br-core01-acl-vlan110.png)
 
-**10.1-br-fgt-status.png**: BR-FGT-01: system status (serial redacted).
+BR-FGT-01: system status (serial redacted):
 
-![10.1-br-fgt-status.png](../screenshots/phase-10/10.1-br-fgt-status.png)
+![BR-FGT-01: system status (serial redacted)](../screenshots/phase-10/10.1-br-fgt-status.png)
 
-**10.1-hq-fgt-vpn.png**: HQ-FGT-01: tunnel summary.
+HQ-FGT-01: tunnel summary:
 
-![10.1-hq-fgt-vpn.png](../screenshots/phase-10/10.1-hq-fgt-vpn.png)
+![HQ-FGT-01: tunnel summary](../screenshots/phase-10/10.1-hq-fgt-vpn.png)
 
-**10.1-br-fgt-vpn.png**: BR-FGT-01: tunnel summary.
+BR-FGT-01: tunnel summary:
 
-![10.1-br-fgt-vpn.png](../screenshots/phase-10/10.1-br-fgt-vpn.png)
+![BR-FGT-01: tunnel summary](../screenshots/phase-10/10.1-br-fgt-vpn.png)
 
-**10.2-br-pc-user.png**: BR-PC-USER: access to HQ-DC01 over the VPN.
+BR-PC-USER: access to HQ-DC01 over the VPN:
 
-![10.2-br-pc-user.png](../screenshots/phase-10/10.2-br-pc-user.png)
+![BR-PC-USER: access to HQ-DC01 over the VPN](../screenshots/phase-10/10.2-br-pc-user.png)
 
-**10.2-br-pc-adm.png**: BR-PC-ADM: branch management endpoint tests.
+BR-PC-ADM: branch management endpoint tests:
 
-![10.2-br-pc-adm.png](../screenshots/phase-10/10.2-br-pc-adm.png)
+![BR-PC-ADM: branch management endpoint tests](../screenshots/phase-10/10.2-br-pc-adm.png)
 
-**10.2-jump-to-branch.png**: HQ-PC-ADM: access to the branch.
+HQ-PC-ADM: access to the branch:
 
-![10.2-jump-to-branch.png](../screenshots/phase-10/10.2-jump-to-branch.png)
+![HQ-PC-ADM: access to the branch](../screenshots/phase-10/10.2-jump-to-branch.png)
 
-**10.3-br-pc-user-denied.png**: BR-PC-USER: denied traffic.
+BR-PC-USER: denied traffic:
 
-![10.3-br-pc-user-denied.png](../screenshots/phase-10/10.3-br-pc-user-denied.png)
+![BR-PC-USER: denied traffic](../screenshots/phase-10/10.3-br-pc-user-denied.png)
 
-**10.3-br-pc-adm-denied.png**: BR-PC-ADM: denied traffic.
+BR-PC-ADM: denied traffic:
 
-![10.3-br-pc-adm-denied.png](../screenshots/phase-10/10.3-br-pc-adm-denied.png)
+![BR-PC-ADM: denied traffic](../screenshots/phase-10/10.3-br-pc-adm-denied.png)
 
-**10.3-br-core01-counters.png**: BR-CORE-01: ACL counters.
+BR-CORE-01: ACL counters:
 
-![10.3-br-core01-counters.png](../screenshots/phase-10/10.3-br-core01-counters.png)
+![BR-CORE-01: ACL counters](../screenshots/phase-10/10.3-br-core01-counters.png)
 
-**10.4-br-core01-dhcp.png**: BR-CORE-01: DHCP bindings.
+BR-CORE-01: DHCP bindings:
 
-![10.4-br-core01-dhcp.png](../screenshots/phase-10/10.4-br-core01-dhcp.png)
+![BR-CORE-01: DHCP bindings](../screenshots/phase-10/10.4-br-core01-dhcp.png)
 
-**10.4-br-core01-ad-ports.png**: BR-CORE-01: AD port tests to HQ-DC01.
+BR-CORE-01: AD port tests to HQ-DC01:
 
-![10.4-br-core01-ad-ports.png](../screenshots/phase-10/10.4-br-core01-ad-ports.png)
+![BR-CORE-01: AD port tests to HQ-DC01](../screenshots/phase-10/10.4-br-core01-ad-ports.png)
 
-**10.5-ntp-branch.png**: Branch: NTP synchronised.
+Branch: NTP synchronised:
 
-![10.5-ntp-branch.png](../screenshots/phase-10/10.5-ntp-branch.png)
+![Branch: NTP synchronised](../screenshots/phase-10/10.5-ntp-branch.png)
 
-**10.6-5-vpn-outage-and-recovery.png**: Branch WAN outage and tunnel recovery.
+Branch WAN outage and tunnel recovery:
 
-![10.6-5-vpn-outage-and-recovery.png](../screenshots/phase-10/10.6-5-vpn-outage-and-recovery.png)
+![Branch WAN outage and tunnel recovery](../screenshots/phase-10/10.6-5-vpn-outage-and-recovery.png)

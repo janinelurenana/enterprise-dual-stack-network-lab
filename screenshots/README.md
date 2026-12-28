@@ -18,9 +18,7 @@
 | `10.1-dc01-dhcp-scopes.png` | 4 | HQ-DC01: DHCP scopes |
 | `10.1-dc01-gpos.png` | 5 | HQ-DC01: Group Policy objects |
 | `10.1-dc01-shares.png` | 5 | HQ-DC01: departmental shares |
-| `10.1-gns3-topology-branch.png` | 0 | GNS3: branch nodes and links |
 | `10.1-gns3-topology-full.png` | 0 | GNS3: full topology (HQ and branch) |
-| `10.1-gns3-topology-hq.png` | 0 | GNS3: HQ nodes and links |
 | `10.1-hq-fgt-ha-checksum.png` | 8 | HQ cluster: configuration in sync |
 | `10.1-hq-fgt-ha-status.png` | 8 | HQ cluster: HA roles |
 | `10.1-hq-fgt-routes.png` | 8 | HQ-FGT-01: routing table |
@@ -53,19 +51,18 @@
 | `10.3-win01-service-selectivity.png` | 7 | HQ-PC-WIN01: allowed and blocked service ports |
 | `10.4-br-core01-ad-ports.png` | 9 | BR-CORE-01: AD port tests to HQ-DC01 |
 | `10.4-br-core01-dhcp.png` | 9 | BR-CORE-01: DHCP bindings |
-| `10.4-dc01-dcdiag.png` | 5 | HQ-DC01: `dcdiag /q /skip:SystemLog /skip:DFSREvent`. Both event-log tests skipped because they report records left by unplanned lab shutdowns (TS-025) |
+| `10.4-dc01-dcdiag.png` | 5 | HQ-DC01: `dcdiag /q /skip:SystemLog /skip:DFSREvent`. Both event-log tests skipped because they report records left by unplanned lab shutdowns (TS-024) |
 | `10.4-dc01-dhcp-dns.png` | 4 | HQ-DC01: DHCP and DNS state |
-| `10.4-win01-computer.png` | 5 | HQ-PC-WIN01: domain membership |
+| `10.4-win01-computer-1.png` | 5 | HQ-PC-WIN01: domain membership |
+| `10.4-win01-computer-2.png` | 5 | HQ-PC-WIN01: domain membership |
 | `10.4-win01-u-executive.png` | 5 | HQ-PC-WIN01: drives and read-only access as u.executive |
 | `10.4-win01-u-finance.png` | 5 | HQ-PC-WIN01: drives and access as u.finance |
 | `10.4-win01-u-hr.png` | 5 | HQ-PC-WIN01: drives and access as u.hr |
 | `10.5-acc01-dai-drops.png` | 7 | HQ-ACC-01: DAI dropping invalid ARP |
 | `10.5-acc01-snooping-dai.png` | 7 | HQ-ACC-01: DHCP snooping bindings and DAI |
 | `10.5-acc01-unused-ports.png` | 6 | HQ-ACC-01: unused ports shut down in VLAN 999 |
-| `10.5-acc01-vty-acl.png` | 6 | HQ-ACC-01: VTY ACL denies DC01 SSH |
 | `10.5-acc03-dai.png` | 7 | HQ-ACC-03: DAI with the static-host ARP ACL |
 | `10.5-core01-deny-log.png` | 7 | HQ-CORE-01: ACL deny log |
-| `10.5-core01-vlan80-acl.png` | 6 | HQ-CORE-01: SVI ACL stops DC01 SSH before the VTY ACL |
 | `10.5-core01-vty-acl.png` | 6 | HQ-CORE-01: VTY permit counter for the jump host |
 | `10.5-fgt-trusthost-config.png` | 8 | FortiGate: admin trusted hosts |
 | `10.5-fgt-trusthost-denied.png` | 8 | FortiGate: login refused from a non-trusted host |
@@ -87,4 +84,4 @@
 | `10.6-6-ha-monitor-failover.png` | 8 | Ping during monitored-port failover |
 | `10.6-6-ha-restored.png` | 8 | HA state after restore |
 | `10.6-6-ha-unit-failover.png` | 8 | Ping during unit failover |
-| `10.6-restore-check.png` | 10 | Final state after all failover tests |
+| `10.5-dc01-ssh-denied.png` | 6 | HQ-DC01: SSH to HQ-CORE-01 times out |

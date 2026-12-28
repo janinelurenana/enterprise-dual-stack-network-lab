@@ -15,18 +15,18 @@ SLAAC from the HSRP active core, HSRP group = 1000 + VLAN. Hosts use the virtual
 ## Notes
 The global HSRP virtual address on VLAN 10 does not answer neighbor solicitation on this image (TS-003). Accepted as an image or HSRP limitation. 
 ## Evidence
-**10.2-pc-hr.png**: HQ-PC-HR: IPv4 and IPv6 connectivity.
+HQ-PC-HR: IPv4 and IPv6 connectivity:
 
-![10.2-pc-hr.png](../screenshots/phase-10/10.2-pc-hr.png)
+![HQ-PC-HR: IPv4 and IPv6 connectivity](../screenshots/phase-10/10.2-pc-hr.png)
 
-**10.2-pc-eng.png**: HQ-PC-ENG: IPv4 and IPv6 connectivity.
+HQ-PC-ENG: IPv4 and IPv6 connectivity:
 
-![10.2-pc-eng.png](../screenshots/phase-10/10.2-pc-eng.png)
+![HQ-PC-ENG: IPv4 and IPv6 connectivity](../screenshots/phase-10/10.2-pc-eng.png)
 
-**10.2-pc-exe.png**: HQ-PC-EXE: IPv4 and IPv6 connectivity.
+HQ-PC-EXE: IPv4 and IPv6 connectivity:
 
-![10.2-pc-exe.png](../screenshots/phase-10/10.2-pc-exe.png)
+![HQ-PC-EXE: IPv4 and IPv6 connectivity](../screenshots/phase-10/10.2-pc-exe.png)
 
-**10.6-1-hsrp-v6-ping.png**: Ping during the IPv6 HSRP failover.
+Ping during the IPv6 HSRP failover:
 
-![10.6-1-hsrp-v6-ping.png](../screenshots/phase-10/10.6-1-hsrp-v6-ping.png)
+![Ping during the IPv6 HSRP failover](../screenshots/phase-10/10.6-1-hsrp-v6-ping.png)

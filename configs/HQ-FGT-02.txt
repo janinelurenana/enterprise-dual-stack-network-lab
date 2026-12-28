@@ -1,5 +1,5 @@
 # HQ-FGT-02: sanitized from the device export (December 2026). Secrets replaced by <PLACEHOLDERS>.
-# Per-unit sections only. port1 updated 2026-12-22 (TS-028 fixed).
+# Per-unit sections only. port1 updated 2026-12-22 (TS-027 fixed).
 #
 HQ-FGT-02 # show system global
 config system global

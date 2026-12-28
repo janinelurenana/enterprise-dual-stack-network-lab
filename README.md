@@ -16,7 +16,7 @@ Internet (NAT) -- ISP-SW --+-- HQ FortiGate pair (A-P) -- HQ-CORE-01 == HQ-CORE-
 | Firewalls | FortiGate-VM64-KVM 7.0.9 (evaluation) |
 | Server, client | Windows Server 2022, Windows 10 Enterprise evaluation |
 
-## Read in this order
+## Documentation
 - [Addressing and port maps](docs/addressing.md)
 - [Phase 0: Preparation and topology](docs/phase-00.md)
 - [Phase 1: Layer 2 foundation](docs/phase-01.md)
@@ -29,11 +29,11 @@ Internet (NAT) -- ISP-SW --+-- HQ FortiGate pair (A-P) -- HQ-CORE-01 == HQ-CORE-
 - [Phase 8: FortiGate HA and perimeter](docs/phase-08.md)
 - [Phase 9: Branch and IPsec VPN](docs/phase-09.md)
 - [Phase 10: Testing and documentation](docs/phase-10.md)
-- [Lessons learned](docs/lessons-learned.md), [design decisions](docs/design-decisions.md)
+- [Troubleshooting log](docs/troubleshooting-log.md), [lessons learned](docs/lessons-learned.md), [design decisions](docs/design-decisions.md)
 - [Screenshot index](screenshots/README.md). `configs/` holds sanitized device exports.
 
 ## Lab limits
 Trial licenses; DES-only IPsec on the trial image; single domain controller; unverified DC license state; VPCS endpoints; no ACL on VLAN 900 or 910; same-VLAN traffic unfiltered; RA Guard unsupported; global HSRP IPv6 virtual address not answered; no IPv6 internet. This is not a production design.
 
 ## Findings
-All faults are closed or accepted; see [lessons learned](docs/lessons-learned.md). Drive-map fixes are user-confirmed and newer than some Phase 10 captures.
+Every logged fault is fixed or accepted; see the [troubleshooting log](docs/troubleshooting-log.md). The drive-map fixes came after some of the Phase 10 screenshots and were not re-captured.
