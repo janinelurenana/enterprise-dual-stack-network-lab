@@ -77,8 +77,8 @@ Convention: CORE-01 SVI = `.2` / `::2`, CORE-02 SVI = `.3` / `::3`, VIP = `.1` /
 |------|------|------|---------|-----|
 | HQ-CORE-01 | Gi1/2 | HQ-FGT-01 | port2 | Transit (access VLAN 900) |
 | HQ-CORE-02 | Gi1/2 | HQ-FGT-02 | port2 | Transit (access VLAN 900) |
-| HQ-CORE-01 | Gi1/3 | HQ-FGT-01 | port1 | HA mgmt (access VLAN 80) |
-| HQ-CORE-02 | Gi1/3 | HQ-FGT-02 | port1 | HA mgmt (access VLAN 80) |
+| HQ-CORE-01 | Gi1/3 | HQ-FGT-02 | port1 | HA mgmt (access VLAN 80) |
+| HQ-CORE-02 | Gi1/3 | HQ-FGT-01 | port1 | HA mgmt (access VLAN 80) |
 
 **FortiGate HA and WAN**
 
