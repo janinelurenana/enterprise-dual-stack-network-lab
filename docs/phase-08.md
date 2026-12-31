@@ -13,7 +13,7 @@ Active-passive cluster, heartbeats on port4 and port5, `port2` monitored, reserv
 `get system ha status`, `diagnose sys ha checksum cluster`, `show firewall policy`
 
 ## Notes
-HQ-FGT-02 `port1` had kept HTTPS; fixed (TS-027). HA member settings do not sync, so check each unit.
+HQ-FGT-02 `port1` had kept HTTPS; fixed (TS-027).
 
 ## Evidence
 HQ cluster: HA roles:
